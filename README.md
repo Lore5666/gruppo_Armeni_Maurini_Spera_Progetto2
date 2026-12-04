@@ -1,1 +1,1 @@
-# -gruppo_Armeni_Maurini_Spera_Progetto2
+# gruppo_Armeni_Maurini_Spera_Progetto2
