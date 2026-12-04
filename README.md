@@ -140,3 +140,58 @@ gruppo_Cognome1_Cognome2_Progetto2/
 └── package.json
 ```
 
+### Flusso delle pagine e percorsi utente
+1. **Apertura del sito:** l'utente entra nella vista catalogo e vede header, barra di ricerca, filtri e i primi titoli caricati tramite API (oppure stato di caricamento / avviso di errore con riprova).
+2. **Ricerca diretta:** l'utente scrive un titolo nella barra di ricerca e la lista si aggiorna; se non ci sono corrispondenze compare l'avviso "Nessun risultato trovato" con reset.
+3. **Filtraggio per tipologia e genere:** l'utente sceglie tipologia (*Tutti*, *Film*, *Serie TV*) e/o genere per filtrare la griglia, con aggiornamento dei risultati o avviso se vuoto.
+4. **Apertura dettaglio:** cliccando su una card si apre la scheda del titolo con locandina, trama, cast, genere e anno di uscita.
+5. **Ritorno ai risultati:** cliccando su "Torna ai risultati" (o sul logo) si rientra nella griglia mantenendo ricerca e filtri attivi.
+
+
+
+
+
+## 4. Mockup e wireframe
+spera
+
+
+
+
+
+## 5. Tecnologie previste
+- **React:** per costruire l'interfaccia a componenti (header, ricerca/filtri, griglia, card, dettaglio, footer) e gestire gli stati dell'app (ricerca, tipologia, genere, titolo selezionato, caricamento, assenza risultati ed errori).
+- **JavaScript (ES6+):** per la logica applicativa, le richieste asincrone con `fetch` all'API e la gestione/filtraggio dei dati (locandina, trama, cast, genere, anno).
+- **HTML5:** per la struttura semantica dell'applicazione e i controlli di ricerca e navigazione.
+- **CSS3:** per la grafica, la leggibilità e il layout responsive su desktop e mobile.
+- **Git e GitHub:** per il controllo versione, i commit di gruppo e la documentazione del progetto.
+
+
+
+
+
+
+
+
+
+
+
+
+## 6. Chat e prompt AI usati nella progettazione
+maurini
+*(Inserire qui i riferimenti e allegare nella cartella `progettazione/chat-ai/` le chat complete in formato leggibile)*
+
+
+
+
+
+
+
+
+
+
+
+
+
+## Informazioni per lo sviluppo (Consegna 2)
+- **Istruzioni per l'avvio:** *(da completare durante lo sviluppo del progetto)*
+- **API scelta, documentazione e condizioni d'uso:** *(da completare con link ufficiale e citazione/attribuzione dell'API)*
