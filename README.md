@@ -10,8 +10,68 @@ Progetto per la creazione di una web app che permette di cercare, filtrare e con
 
 
 
+
+
+
+
 ## 2. Analisi dei dati e dell'API
- edoardo
+Analisi dei dati e dell’API
+Scelta dell’API e documentazione ufficiale
+Per il progetto MediaHub abbiamo scelto TMDB API (The Movie Database API), un servizio web dedicato a film e serie TV. La documentazione ufficiale è disponibile all’indirizzo: https://developer.themoviedb.org/
+
+Modalità di accesso e piano gratuito
+L’accesso all’API avviene tramite registrazione gratuita di un account sul portale TMDB e successiva richiesta delle credenziali. In fase di registrazione abbiamo compilato i campi previsti per il progetto scolastico MediaHub, indicando il nome dell’applicazione, l’URL del repository GitHub https://github.com/Lore5666/gruppo_Armeni_Maurini_Spera_Progetto2, la tipologia di utilizzo (Website) e una breve descrizione del catalogo.
+
+Una volta completata la procedura, TMDB rilascia una API Key e un API Read Access Token, necessari per autenticare le chiamate di lettura. Per tutelare la sicurezza del progetto, tali credenziali non vengono pubblicate in chiaro. Il piano gratuito è idoneo a un utilizzo didattico e non commerciale, purché vengano rispettati i limiti di traffico e le condizioni d’uso stabilite dalla piattaforma.
+
+Dati restituiti dall’API
+L’API risponde in formato JSON e consente di ottenere i dati principali per popolare il catalogo e le schede informative:
+
+Titolo: presente in title per i film e in name per le serie TV.
+
+Locandina: ricavabile dal percorso relativo poster_path, da combinare con l’indirizzo base delle immagini di TMDB e la dimensione richiesta.
+
+Trama: disponibile nel campo overview.
+
+Anno di uscita: estraibile da release_date per i film e da first_air_date per le serie TV.
+
+Genere: restituito tramite identificativi numerici nelle liste o tramite i dettagli completi del titolo, da associare ai relativi nomi di genere.
+
+Cast: recuperabile tramite una chiamata dedicata ai crediti del film o della serie TV selezionata.
+
+Chiamate API e collegamento con le funzioni del sito
+Nel sito MediaHub le richieste verranno gestite in JavaScript tramite fetch, associando ciascun endpoint a una precisa funzionalità:
+
+Ricerca: utilizzo di /search/movie per i film, /search/tv per le serie TV e /search/multi per ricerche trasversali su più tipologie di contenuti.
+
+Catalogo, categorie e filtri: utilizzo di /discover/movie e /discover/tv per filtrare i titoli in base a genere, tipologia e criteri di esplorazione.
+
+Dettaglio e cast: richiamo degli endpoint di dettaglio e crediti al momento della selezione di un titolo, per mostrare informazioni approfondite e cast.
+
+Modalità di visualizzazione dei dati
+I risultati di ricerca, esplorazione e categorie saranno presentati sotto forma di card contenenti locandina, titolo, anno di uscita e genere. Se un titolo non dispone di una locandina, l’interfaccia mostrerà un’immagine sostitutiva predefinita. Selezionando una card, l’utente accederà alla vista di dettaglio con trama completa, genere, anno di uscita e cast principale.
+
+Gestione di caricamento, risultati vuoti ed errori
+L’applicazione gestirà in modo esplicito gli stati principali della richiesta:
+
+Caricamento: visualizzazione di un avviso o indicatore durante l’attesa della risposta dall’API.
+
+Nessun risultato: messaggio chiaro che invita l’utente a modificare la chiave di ricerca o i filtri attivi quando l’elenco restituito è vuoto.
+
+Errori: intercettazione di problemi di rete, risposte non valide o errori del servizio con un messaggio comprensibile all’utente, mantenendo il resto della pagina funzionante.
+
+Condizioni di attribuzione, limiti e vincoli tecnici
+L’utilizzo di TMDB richiede di indicare esplicitamente la fonte dei dati all’interno dell’applicazione web e nel file README.md, seguendo le linee guida ufficiali. Restano fermi il vincolo di utilizzo non commerciale legato al progetto scolastico, il rispetto dei limiti di richieste previsti dal piano gratuito e la corretta gestione delle credenziali affinché non siano esposte impropriamente.
+
+Fonti consultate
+Documentazione ufficiale TMDB API: https://developer.themoviedb.org/docs/getting-started
+
+Portale ufficiale TMDB: https://www.themoviedb.org
+
+
+
+
+
 
 ## 3. Funzionalità, architettura e flusso delle pagine
 
