@@ -28,7 +28,7 @@ Progetto per la creazione di una web app che permette di cercare, filtrare e con
 Per tenere ordinato il progetto abbiamo deciso di strutturarlo come Single Page Application (SPA) divisa in componenti, separando la parte grafica dalla logica che fa le chiamate `fetch` all'API.
 
 **Albero dei componenti e delle sezioni del sito:**
-
+```text
 MediaHub (App)
 ├── Header
 │   ├── Logo / Titolo "MediaHub" (clic per tornare alla home)
