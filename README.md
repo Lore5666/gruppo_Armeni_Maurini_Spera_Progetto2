@@ -78,3 +78,5 @@ gruppo_Cognome1_Cognome2_Progetto2/
 │       └── style.css
 ├── index.html
 └── package.json
+```
+
