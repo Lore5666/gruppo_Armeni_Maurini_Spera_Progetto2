@@ -3,7 +3,7 @@
 Progetto per la creazione di una web app che permette di cercare, filtrare e consultare informazioni su film e serie TV tramite API
 
 
-## 1. Obiettivo del progetto
+## 1. Obiettivo del progetto (Spera)
 1)Offrire agli utenti un sistema intuitivo per ricercare qualsiasi film o serie TV, consultandone le schede informative dettagliate e navigando attraverso contenuti organizzati per categorie tematiche. 
 
 2)Garantire una piattaforma aperta a ogni fascia d'età, integrando una sezione dedicata esclusivamente ai bambini con una selezione filtrata di contenuti idonei e sicuri. 
@@ -14,7 +14,7 @@ Progetto per la creazione di una web app che permette di cercare, filtrare e con
 
 
 
-## 2. Analisi dei dati e dell'API
+## 2. Analisi dei dati e dell'API (Maurini)
 Analisi dei dati e dell’API
 Scelta dell’API e documentazione ufficiale
 Per il progetto MediaHub abbiamo scelto TMDB API (The Movie Database API), un servizio web dedicato a film e serie TV. La documentazione ufficiale è disponibile all’indirizzo: https://developer.themoviedb.org/
@@ -73,7 +73,7 @@ Portale ufficiale TMDB: https://www.themoviedb.org
 
 
 
-## 3. Funzionalità, architettura e flusso delle pagine
+## 3. Funzionalità, architettura e flusso delle pagine (Armeni)
 
 ### Funzionalità previste
 - **Catalogo iniziale:** appena si apre il sito compare subito una lista di film e serie TV popolari/di tendenza, così la pagina non parte vuota.
@@ -151,14 +151,14 @@ gruppo_Cognome1_Cognome2_Progetto2/
 
 
 
-## 4. Mockup e wireframe
+## 4. Mockup e wireframe (Spera)
 spera
 
 
 
 
 
-## 5. Tecnologie previste
+## 5. Tecnologie previste (Armeni)
 - **React:** per costruire l'interfaccia a componenti (header, ricerca/filtri, griglia, card, dettaglio, footer) e gestire gli stati dell'app (ricerca, tipologia, genere, titolo selezionato, caricamento, assenza risultati ed errori).
 - **JavaScript (ES6+):** per la logica applicativa, le richieste asincrone con `fetch` all'API e la gestione/filtraggio dei dati (locandina, trama, cast, genere, anno).
 - **HTML5:** per la struttura semantica dell'applicazione e i controlli di ricerca e navigazione.
@@ -176,7 +176,7 @@ spera
 
 
 
-## 6. Chat e prompt AI usati nella progettazione
+## 6. Chat e prompt AI usati nella progettazione (Maurini)
 maurini
 *(Inserire qui i riferimenti e allegare nella cartella `progettazione/chat-ai/` le chat complete in formato leggibile)*
 
