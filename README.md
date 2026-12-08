@@ -15,8 +15,7 @@ Progetto per la creazione di una web app che permette di cercare, filtrare e con
 
 
 ## 2. Analisi dei dati e dell'API (Maurini)
-Analisi dei dati e dell’API
-Scelta dell’API e documentazione ufficiale
+
 Per il progetto MediaHub abbiamo scelto TMDB API (The Movie Database API), un servizio web dedicato a film e serie TV. La documentazione ufficiale è disponibile all’indirizzo: https://developer.themoviedb.org/
 
 Modalità di accesso e piano gratuito
@@ -117,7 +116,7 @@ MediaHub (App)
 
 
 
-gruppo_Cognome1_Cognome2_Progetto2/
+gruppo_Armeni_Maurini_Spera_Progetto2/
 ├── README.md
 ├── sviluppo.md
 ├── progettazione/
