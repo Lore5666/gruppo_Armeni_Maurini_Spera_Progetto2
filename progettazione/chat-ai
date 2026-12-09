@@ -1,1 +1,328 @@
 
+Abbiamo usato l'AI prima di tutto per capire meglio le richieste e per aiutarci a suddividere i compiti.
+L'AI è stata usata principalmente come modo per riscrivere i testi in modo più scorrevole e leggibile
+E' stata anche usata ad esempio per aiutare ad ottenere l'API e capire meglio come funziona.
+
+Chat AI:
+Semplificazione Progettazione MediaHub
+https://gemini.google.com/app/a1967a00b25abdea
+User prompt: PROGETTO 2 — MediaHub: Catalogo film e serie TV Tema del progetto Realizzare un sito web
+che permetta di cercare, filtrare e visualizzare informazioni su film e serie TV, con dati recuperati tramite
+API. Il sito aiuterà l’utente a trovare un film o una serie, consultarne la trama e scoprire cast, genere e anno
+di uscita. CONSEGNA 1 — Progettazione Prima di sviluppare il sito, preparare e consegnare un documento
+di progettazione che contenga i punti seguenti. 1. Obiettivo del progetto Descrivere lo scopo del sito, il
+pubblico a cui si rivolge e i bisogni che intende soddisfare. Spiegare quali informazioni l’utente potrà
+cercare e consultare. 2. Analisi dei dati e dell’API Scegliere autonomamente almeno un’API adatta al tema di
+film e serie TV, gratuita o disponibile con un piano gratuito. La scelta deve permettere di reperire dati utili
+alle funzioni previste dal sito. Analizzare e documentare almeno: - nome dell’API e link alla documentazione
+ufficiale; - modalità di accesso: chiave, registrazione, limiti d’uso e condizioni del piano gratuito; - dati
+restituiti, ad esempio titolo, locandina, trama, cast, genere e anno di uscita; - chiamate API che verranno
+utilizzate e collegamento con le funzioni del sito; - modalità con cui i dati verranno mostrati; - gestione di
+caricamento, risultati vuoti ed errori della richiesta; - eventuali condizioni di attribuzione, limiti o vincoli
+tecnici rilevanti. Verificare che l’API scelta sia accessibile dal sito previsto e che le sue condizioni siano
+compatibili con il progetto. Riportare nella documentazione le fonti consultate. 3. Funzionalità, architettura e
+flusso delle pagine Descrivere le funzionalità previste per l’app web, l’architettura e il flusso delle varie
+pagine web, considerando il percorso dell’utente, o dei vari utenti se più di uno. 4. Mockup e wireframe I
+mockup devono mostrare gerarchia dei contenuti, ricerca, filtri, schede e navigazione. Possono essere
+realizzati con strumenti digitali o disegnati a mano e fotografati/scansionati. 5. Tecnologie previste Indicare
+le tecnologie scelte e il loro ruolo. È possibile utilizzare Bootstrap o React, specificando come verranno
+impiegati. 6. Chat e prompt dell’AI usata nella progettazione Allegare le conversazioni complete con gli
+strumenti di AI pertinenti alla progettazione, in modo che siano leggibili sia i prompt inseriti sia le risposte
+ricevute. Non basta elencare i contributi dell’AI o riassumere le chat. Per ogni conversazione indicare lo
+strumento usato e, se disponibile, la data. Consegnare le chat in formato PDF, HTML o altro formato
+leggibile. Se non è stata usata l’AI, dichiararlo nel documento. Valutazione della progettazione — punteggio
+grezzo su 10 - Completezza e coerenza del documento: 2,5 punti - Qualità e chiarezza di mockup e
+wireframe: 4 punti - Chiarezza e correttezza tecnica dell’analisi: 2,5 punti - Consegna, completezza e
+leggibilità delle chat AI di progettazione: 1 punto CONSEGNA 2 — Progetto completo Realizzare e
+consegnare un sito funzionante per cercare e consultare film e serie TV. Il progetto deve includere i file
+HTML, CSS e JavaScript e utilizzare fetch per recuperare i dati dall’API scelta. Funzionalità richieste - Ricerca
+di film e serie TV. - Lista dei risultati e dettaglio con locandina, trama, cast e genere. - Filtri per genere e
+tipologia (film/serie TV). - Gestione degli stati e degli errori - Layout responsive per schermi desktop e
+mobile. - Navigazione chiara tra ricerca, risultati e dettaglio. È possibile aggiungere funzioni al progetto.
+Requisiti tecnici - Controllare gli errori di rete e le risposte senza risultati. - Separare in modo ordinato
+struttura, stile e comportamento, salvo motivazioni documentate. - Presentare in modo leggibile i dati
+restituiti dall’API. - Citare l’API scelta nel README e rispettarne le condizioni d’uso. Documentazione
+obbligatoria nel repository GitHub Nome Repository: gruppo_Cognome1_Cognome2_Progetto2 Nome
+Account invito repository Docente: AusteriSimoneITT Il repository deve contenere almeno: README.md
+Descrizione del progetto, funzionalità, tecnologie, istruzioni per avviarlo e link alla documentazione dell’API
+scelta. sviluppo.md (oppure un PDF) Diario del processo di sviluppo con: - attività svolte in ogni sessione; -
+problemi incontrati e soluzioni adottate; - screenshot intermedi del sito; - modifiche apportate ai mockup; -
+decisioni cambiate durante lo sviluppo. Chat e prompt dell’AI usata durante lo sviluppo Allegare le
+conversazioni complete con l’AI relative al progetto, mostrando i prompt e le risposte. Includere le chat
+usate per programmare, correggere errori, migliorare l’interfaccia o scrivere la documentazione. La
+consegna deve permettere di leggere il dialogo completo; non è sufficiente un elenco dei contributi o un
+riassunto. Le chat possono essere consegnate in un documento PDF/HTML o in una cartella dedicata del
+repository. Includere solo le conversazioni pertinenti al progetto, non l’intero archivio personale
+dell’account; oscurare eventuali dati personali non necessari. Se non è stata usata l’AI, dichiararlo. Per
+esportare le conversazioni: - ChatGPT: Impostazioni → Controlli dei dati → Esporta dati. L’archivio scaricato
+include la cronologia e un visualizzatore HTML. Guida OpenAI - Gemini: Google Takeout → selezionare My
+Activity e, nei dati inclusi, Gemini Apps. Guida Google Se l’esportazione completa contiene anche chat non
+pertinenti, estrarre e consegnare le sole conversazioni di progetto mantenendole integrali e leggibili.
+Commit GitHub Il repository deve mostrare un processo di lavoro tracciabile, con commit significativi
+distribuiti durante lo sviluppo e messaggi che descrivano le modifiche. Valutazione del progetto completo
+— punteggio grezzo su 10 1. Implementazione tecnica — 4 punti - Correttezza e organizzazione del codice:
+1 punto - Uso corretto di fetch e dell’API: 1 punto - Gestione degli errori e dei casi senza risultati: 1 punto -
+Struttura e organizzazione del progetto: 1 punto 2. Interfaccia e usabilità — 3 punti - Coerenza e leggibilità
+grafica: 1 punto - Navigazione e facilità d’uso: 1 punto - Responsività su desktop e mobile: 1 punto 3.
+Documentazione, GitHub e uso dell’AI — 3 punti - Completezza del README: 0,5 punti - Qualità e
+frequenza dei commit: 1 punto - Qualità del diario sviluppo.md/PDF e degli screenshot: 0,5 punti -
+Consegna, completezza e leggibilità delle chat AI di sviluppo: 1 punto Il punteggio relativo alle chat AI
+considera se le conversazioni complete sono presenti, leggibili e pertinenti alla fase di sviluppo dichiarata.
+Stack e punteggio massimo - HTML + CSS + JavaScript: massimo 7/10 - HTML + JavaScript + Bootstrap:
+massimo 8/10 - React o tecnologie similari: massimo 10/10 analizza e semplifica le richieste della prima
+consegna
+Response: Ok, ecco un'analisi e una semplificazione delle richieste per la Consegna 1 — Progettazione del
+progetto "MediaHub: Catalogo film e serie TV".
+L'obiettivo è chiarire cosa devi produrre e consegnare prima di iniziare a scrivere il codice, concentrandoti
+sulla fase di pianificazione.
+Semplificazione della Consegna 1: Documento di Progettazione
+In sintesi, devi consegnare un unico documento di progettazione (formato PDF o simile) che contenga le
+seguenti sezioni, più un allegato con le chat dell'IA (se usata).
+Ecco i punti chiave semplificati:
+1. Obiettivo del Progetto (Cosa e per chi?)
+● A cosa serve il sito? (es. "Aiutare gli utenti a scoprire nuovi film e serie TV e trovarne i dettagli").
+● Chi lo userà? (es. "Appassionati di cinema e TV di tutte le età").
+● Cosa potranno fare? (es. "Cercare titoli, leggere trame, vedere il cast, l'anno e il genere").
+2. Scelta e Analisi dell'API (Da dove prendi i dati?)
+● Scegli una fonte dati gratuita (es. The Movie Database (TMDB) o OMDb API sono ottime scelte
+comuni).
+● Scrivi nel documento:
+○ Il nome e il link dell'API.
+○ Come si accede: serve una registrazione e una chiave API? Quali sono i limiti del piano gratuito
+(es. quante richieste al giorno)?
+○ Quali dati ottieni: elenco (es. titolo, poster/locandina, trama, nomi degli attori, genere, data di
+uscita).
+○ Come userai le chiamate API: quante e quali chiamate farai per mostrare i dati nelle varie parti
+del sito (es. "una chiamata per la ricerca dei risultati, una chiamata per i dettagli del singolo
+film").
+○ Gestione degli errori: cosa succede se l'API non risponde o non trova risultati? (es. "mostrare
+un messaggio 'Nessun risultato trovato' o 'Errore di connessione'").
+○ Note legali: ci sono obblighi di attribuzione? (es. spesso l'API richiede di mettere il loro logo o
+link nel footer).
+3. Funzionalità e Flusso (Come funziona il sito?)
+● Descrivi le funzioni principali (ricerca, visualizzazione dettagli, filtri).
+● Spiega il percorso dell'utente:
+1. L'utente arriva sulla pagina principale... (cosa vede?)
+2. Effettua una ricerca... (cosa succede?)
+3. Clicca su un film... (dove va e cosa vede?)
+4. Usa un filtro... (come cambia la vista?)
+4. Mockup e Wireframe (Che aspetto avrà?)
+● Crea dei disegni (anche a mano o con strumenti digitali semplici) che mostrano come saranno
+organizzate le pagine del sito.
+● Devono mostrare:
+○ La barra di ricerca.
+○ L'area dei risultati con le "schede" dei film.
+○ La pagina dei dettagli del singolo film.
+○ I menu di navigazione e i filtri.
+5. Tecnologie Previste (Cosa userai per costruirlo?)
+● Elenca gli strumenti che prevedi di usare e il loro ruolo:
+○ HTML (struttura).
+○ CSS (stile).
+○ JavaScript (logica, recupero dati API).
+○ Opzionale: Specifica se userai framework come Bootstrap (per il layout) o React, spiegando
+brevemente come ti aiuteranno.
+6. Chat dell'IA (Se l'hai usata) - Allegato separato
+● Se hai usato strumenti come ChatGPT o Gemini per aiutarti nella progettazione, devi consegnare le
+conversazioni complete.
+● Includi sia le tue domande (prompt) che le risposte dell'IA.
+● Specifica quale strumento hai usato e quando.
+● Consegna questo come file PDF, HTML o simili. Se non l'hai usata, dichiaralo nel documento
+principale.
+Punti di Attenzione per un Buon Lavoro
+● Coerenza: assicurati che le tecnologie scelte siano compatibili con l'API e che le funzionalità descritte
+siano supportate dai dati che l'API fornisce.
+● Chiarezza Visiva: i mockup sono fondamentali e valgono molti punti. Devono essere comprensibili e
+mostrare l'organizzazione dei contenuti.
+● Analisi Tecnica: non sottovalutare l'analisi dell'API; è il cuore del progetto. Capisci bene cosa ti offre e
+i suoi limiti.
+● Allegato IA: non dimenticare di allegare le chat se ne hai fatto uso. È un punto facile da prendere ma
+fondamentale per la valutazione.
+Inizia definendo bene l'obiettivo e scegliendo l'API, poi passa al flusso e infine ai mockup. Buona
+progettazione!
+User prompt: analizza il readme e indica i flaws e come migliorarli MediaHub - Catalogo Film e Serie TV
+gruppo_Armeni_Maurini_Spera_Progetto2 Progetto per la creazione di una web app che permette di
+cercare, filtrare e consultare informazioni su film e serie TV tramite API 1. Obiettivo del progetto (Spera)
+1)Offrire agli utenti un sistema intuitivo per ricercare qualsiasi film o serie TV, consultandone le schede
+informative dettagliate e navigando attraverso contenuti organizzati per categorie tematiche. 2)Garantire
+una piattaforma aperta a ogni fascia d'età, integrando una sezione dedicata esclusivamente ai bambini con
+una selezione filtrata di contenuti idonei e sicuri. 2. Analisi dei dati e dell'API (Maurini) Per il progetto
+MediaHub abbiamo scelto TMDB API (The Movie Database API), un servizio web dedicato a film e serie TV.
+La documentazione ufficiale è disponibile all’indirizzo: https://developer.themoviedb.org/ Modalità di
+accesso e piano gratuito L’accesso all’API avviene tramite registrazione gratuita di un account sul portale
+TMDB e successiva richiesta delle credenziali. In fase di registrazione abbiamo compilato i campi previsti
+per il progetto scolastico MediaHub, indicando il nome dell’applicazione, l’URL del repository GitHub
+https://github.com/Lore5666/gruppo_Armeni_Maurini_Spera_Progetto2, la tipologia di utilizzo (Website) e
+una breve descrizione del catalogo. Una volta completata la procedura, TMDB rilascia una API Key e un API
+Read Access Token, necessari per autenticare le chiamate di lettura. Per tutelare la sicurezza del progetto,
+tali credenziali non vengono pubblicate in chiaro. Il piano gratuito è idoneo a un utilizzo didattico e non
+commerciale, purché vengano rispettati i limiti di traffico e le condizioni d’uso stabilite dalla piattaforma.
+Dati restituiti dall’API L’API risponde in formato JSON e consente di ottenere i dati principali per popolare il
+catalogo e le schede informative: Titolo: presente in title per i film e in name per le serie TV. Locandina:
+ricavabile dal percorso relativo poster_path, da combinare con l’indirizzo base delle immagini di TMDB e la
+dimensione richiesta. Trama: disponibile nel campo overview. Anno di uscita: estraibile da release_date per i
+film e da first_air_date per le serie TV. Genere: restituito tramite identificativi numerici nelle liste o tramite i
+dettagli completi del titolo, da associare ai relativi nomi di genere. Cast: recuperabile tramite una chiamata
+dedicata ai crediti del film o della serie TV selezionata. Chiamate API e collegamento con le funzioni del sito
+Nel sito MediaHub le richieste verranno gestite in JavaScript tramite fetch, associando ciascun endpoint a
+una precisa funzionalità: Ricerca: utilizzo di /search/movie per i film, /search/tv per le serie TV e /search/multi
+per ricerche trasversali su più tipologie di contenuti. Catalogo, categorie e filtri: utilizzo di /discover/movie e
+/discover/tv per filtrare i titoli in base a genere, tipologia e criteri di esplorazione. Dettaglio e cast: richiamo
+degli endpoint di dettaglio e crediti al momento della selezione di un titolo, per mostrare informazioni
+approfondite e cast. Modalità di visualizzazione dei dati I risultati di ricerca, esplorazione e categorie
+saranno presentati sotto forma di card contenenti locandina, titolo, anno di uscita e genere. Se un titolo non
+dispone di una locandina, l’interfaccia mostrerà un’immagine sostitutiva predefinita. Selezionando una card,
+l’utente accederà alla vista di dettaglio con trama completa, genere, anno di uscita e cast principale.
+Gestione di caricamento, risultati vuoti ed errori L’applicazione gestirà in modo esplicito gli stati principali
+della richiesta: Caricamento: visualizzazione di un avviso o indicatore durante l’attesa della risposta dall’API.
+Nessun risultato: messaggio chiaro che invita l’utente a modificare la chiave di ricerca o i filtri attivi quando
+l’elenco restituito è vuoto. Errori: intercettazione di problemi di rete, risposte non valide o errori del servizio
+con un messaggio comprensibile all’utente, mantenendo il resto della pagina funzionante. Condizioni di
+attribuzione, limiti e vincoli tecnici L’utilizzo di TMDB richiede di indicare esplicitamente la fonte dei dati
+all’interno dell’applicazione web e nel file README.md, seguendo le linee guida ufficiali. Restano fermi il
+vincolo di utilizzo non commerciale legato al progetto scolastico, il rispetto dei limiti di richieste previsti dal
+piano gratuito e la corretta gestione delle credenziali affinché non siano esposte impropriamente. Fonti
+consultate Documentazione ufficiale TMDB API: https://developer.themoviedb.org/docs/getting-started
+Portale ufficiale TMDB: https://www.themoviedb.org 3. Funzionalità, architettura e flusso delle pagine
+(Armeni) Funzionalità previste - Catalogo iniziale: appena si apre il sito compare subito una lista di film e
+serie TV popolari/di tendenza, così la pagina non parte vuota. - Barra di ricerca: permette di cercare un film
+o una serie TV scrivendo il titolo. - Filtri: possibilità di filtrare i risultati per tipologia (Tutti, Film, Serie TV) e per
+genere, anche insieme alla ricerca. - Lista dei risultati: mostra i titoli trovati sotto forma di schede (card) con
+locandina, titolo, tipologia (film o serie), anno di uscita e generi principali. - Scheda di dettaglio: cliccando su
+un film o una serie si apre la sua pagina/vista completa con locandina, titolo, trama, cast principale, genere
+e anno di uscita. - Gestione caricamento, risultati vuoti ed errori: mentre carica i dati dall'API si vede un
+avviso/spinner di caricamento; se non trova nulla esce un messaggio che avvisa l'utente e permette di
+resettare i filtri; se salta la rete o l'API dà errore compare un messaggio chiaro con il tasto per riprovare. -
+Navigazione chiara: passaggio semplice tra la schermata principale (ricerca + filtri + risultati) e la scheda di
+dettaglio, con un tasto per tornare indietro mantenendo i filtri già selezionati. Architettura e schemi ad
+albero Per tenere ordinato il progetto abbiamo deciso di strutturarlo come Single Page Application (SPA)
+divisa in componenti, separando la parte grafica dalla logica che fa le chiamate fetch all'API. Albero dei
+componenti e delle sezioni del sito: MediaHub (App) ├── Header │ ├── Logo / Titolo "MediaHub" (clic per
+tornare alla home) │ └── Link / indicatore vista corrente │ ├── Corpo principale (gestisce gli stati:
+caricamento, errore, nessun risultato, dati pronti) │ ├── Schermata Catalogo │ │ ├── Barra di ricerca
+(input testo + tasto cerca/svuota) │ │ ├── Sezione Filtri │ │ │ ├── Filtro Tipologia (Tutti / Film / Serie TV) │ │
+│ ├── Filtro Genere │ │ │ └── Tasto Reset filtri │ │ ├── Messaggio Caricamento / Errore / Nessun
+risultato │ │ └── Griglia Risultati │ │ └── Card singolo titolo (locandina, titolo, film/serie, anno, genere) │ │
+│ └── Schermata Dettaglio │ ├── Tasto "Torna ai risultati" │ ├── Locandina grande │ ├── Dati principali
+(titolo, film/serie, anno di uscita, generi) │ ├── Trama │ └── Cast principale (attori e ruoli) │ └── Footer
+└── Crediti progetto e fonte API gruppo_Armeni_Maurini_Spera_Progetto2/ ├── README.md ├──
+sviluppo.md ├── progettazione/ │ └── chat-ai/ ├── src/ │ ├── App.jsx │ ├── main.jsx │ ├──
+components/ │ │ ├── Header.jsx │ │ ├── SearchFilters.jsx │ │ ├── CatalogGrid.jsx │ │ ├──
+MediaCard.jsx │ │ ├── MediaDetail.jsx │ │ └── Footer.jsx │ ├── services/ │ │ └── api.js │ └── styles/ │
+└── style.css ├── index.html └── package.json Flusso delle pagine e percorsi utente 1. Apertura del sito:
+l'utente entra nella vista catalogo e vede header, barra di ricerca, filtri e i primi titoli caricati tramite API
+(oppure stato di caricamento / avviso di errore con riprova). 2. Ricerca diretta: l'utente scrive un titolo nella
+barra di ricerca e la lista si aggiorna; se non ci sono corrispondenze compare l'avviso "Nessun risultato
+trovato" con reset. 3. Filtraggio per tipologia e genere: l'utente sceglie tipologia (Tutti, Film, Serie TV) e/o
+genere per filtrare la griglia, con aggiornamento dei risultati o avviso se vuoto. 4. Apertura dettaglio:
+cliccando su una card si apre la scheda del titolo con locandina, trama, cast, genere e anno di uscita. 5.
+Ritorno ai risultati: cliccando su "Torna ai risultati" (o sul logo) si rientra nella griglia mantenendo ricerca e
+filtri attivi. 4. Mockup e wireframe (Spera) spera 5. Tecnologie previste (Armeni) - React: per costruire
+l'interfaccia a componenti (header, ricerca/filtri, griglia, card, dettaglio, footer) e gestire gli stati dell'app
+(ricerca, tipologia, genere, titolo selezionato, caricamento, assenza risultati ed errori). - JavaScript (ES6+):
+per la logica applicativa, le richieste asincrone con fetch all'API e la gestione/filtraggio dei dati (locandina,
+trama, cast, genere, anno). - HTML5: per la struttura semantica dell'applicazione e i controlli di ricerca e
+navigazione. - CSS3: per la grafica, la leggibilità e il layout responsive su desktop e mobile. - Git e GitHub:
+per il controllo versione, i commit di gruppo e la documentazione del progetto. 6. Chat e prompt AI usati
+nella progettazione (Maurini) maurini (Inserire qui i riferimenti e allegare nella cartella progettazione/chat-ai/
+le chat complete in formato leggibile) Informazioni per lo sviluppo (Consegna 2) - Istruzioni per l'avvio: (da
+completare durante lo sviluppo del progetto) - API scelta, documentazione e condizioni d'uso: (da
+completare con link ufficiale e citazione/attribuzione dell'API)
+Response: Ecco un’analisi dettagliata del file README.md del progetto MediaHub. L’analisi si concentra sul
+contenuto fornito, evidenziando cosa funziona, cosa manca (i "flaws") e come migliorarlo per renderlo un
+documento di progettazione professionale e conforme alle richieste.
+Analisi Generale
+Punti di Forza:
+● Struttura Solida: Segue fedelmente i punti richiesti dalla traccia della "CONSEGNA 1".
+● Analisi API Eccellente (Punto 2): Questa sezione è molto ben dettagliata. Spiega l'autenticazione, la
+gestione delle immagini, la mappatura dei dati (molto utile la distinzione tra title per film e name per
+serie) e gli endpoint JS. La gestione degli errori e il lazy loading sono ben pianificati.
+● Architettura Tecnica (Punto 3): La scelta della Single Page Application (SPA), l'albero dei
+componenti e la struttura dei file sono chiari e corretti.
+Flaws (Carenze) e Suggerimenti per il Miglioramento
+Di seguito sono elencati i difetti specifici e le azioni necessarie per risolverli.
+1. Obiettivo del progetto (Punto 1)
+● Flaw: Il secondo obiettivo menzionato introduce un'ambiguità importante: "integrando una sezione
+dedicata esclusivamente ai bambini con una selezione filtrata di contenuti idonei e sicuri."
+● Perché è un flaw: Implementare una "sezione dedicata ai bambini" sicura richiede molto più di un
+semplice filtro dell'API. Richiede sistemi di autenticazione (login genitori), profili protetti da PIN, e la
+gestione di dati sensibili, il che va ben oltre lo scopo di un catalogo consultativo e complica
+notevolmente la logica del front-end e dell'API (gestire il filtraggio include_adult=false non basta per
+creare una "sezione dedicata sicura").
+● Come migliorarlo: Semplificare l'obiettivo. Invece di una "sezione dedicata", l'app dovrebbe
+semplicemente offrire un'opzione di filtraggio per contenuti "adatti a tutta la famiglia".
+○ Modifica suggerita: "Offrire la possibilità di filtrare i contenuti per età, permettendo agli utenti
+di escludere risultati per adulti."
+2. Analisi dei dati e dell'API (Punto 2)
+● Flaw: Manca un esempio concreto di come verrà gestita l'attribuzione obbligatoria (che richiede un
+logo e una scritta specifici nel footer).
+● Come migliorarlo: Aggiungere nella sezione "Modalità con cui i dati verranno mostrati" o "Condizioni
+di attribuzione" un'immagine o una descrizione precisa di cosa verrà inserito.
+○ Modifica suggerita: Aggiungere: "Il footer dell'applicazione conterrà l'immagine e la dicitura
+obbligatoria 'This product uses the TMDB API but is not endorsed or certified by TMDB.' come
+richiesto dalle condizioni d'uso."
+3. Funzionalità, architettura e flusso (Punto 3)
+● Flaw: I filtri menzionati nel flusso utente (Tutti, Film, Serie TV, Generi) e la barra di ricerca non sono
+ben definiti tecnicamente per quanto riguarda il loro comportamento combinato.
+● Come migliorarlo: Specificare se la barra di ricerca e i filtri funzionano contemporaneamente. Ad
+esempio, se l'utente cerca "Matrix" e seleziona il filtro "Serie TV", il sistema dovrebbe sapere di usare
+l'endpoint /search/tv invece di /search/multi? Oppure la ricerca è sempre /search/multi e poi il filtro
+front-end la screma?
+○ Modifica suggerita: Chiarire che la barra di ricerca utilizza l'endpoint /search/multi, mentre i filtri
+(film/serie e genere) possono essere applicati dopo per raffinare i risultati della ricerca.
+4. Mockup e wireframe (Punto 4) e Chat/Prompt AI (Punto 6)
+● Flaw GRAVE: Queste sezioni sono incomplete. Ci sono solo dei segnaposto (nomi dei responsabili
+"spera", "maurini") e nessuna risorsa allegata o linkata.
+● Perché è un flaw: Questa è la progettazione, non lo sviluppo. I mockup e le conversazioni con l'AI
+devono essere completi prima di passare alla Consegna 2. La valutazione di questi punti è
+significativa.
+● Come migliorarlo:
+○ Punto 4: Caricare i disegni (a mano o digitali) dei mockup. Creare una cartella
+progettazione/mockup nel repository e inserire i link a queste immagini nel README.
+○ Punto 6: Esportare e inserire le chat dell'AI nella cartella progettazione/chat-ai e linkarle nel
+README.
+5. Struttura del Progetto
+● Flaw: Nella struttura dei file fornita:
+progettazione/
+└── chat-ai/
+Manca la sezione dei mockup, mentre il testo precedente suggeriva che "spera" fosse responsabile
+dei mockup.
+● Come migliorarlo: Aggiornare la struttura dei file per includere una cartella mockup e collegare i file
+corretti nel README.
+6. Informazioni per lo sviluppo
+● Flaw: Il README contiene una sezione finale "Informazioni per lo sviluppo (Consegna 2)" con
+segnaposto.
+● Perché è un flaw: Questo file README fa parte della Consegna 1 — Progettazione. Questa sezione
+è prematura o va chiarito che verrà completata dopo.
+● Come migliorarlo: Spostare questa sezione in un file separato o aggiungere una nota che spieghi:
+"(Questa sezione verrà completata durante la fase di sviluppo per la Consegna 2)".
+Riepilogo dei Passaggi Necessari per Completare la Progettazione
+1. Modificare il Punto 1: Sostituire la "sezione dedicata ai bambini" con un semplice filtro di età.
+2. Aggiungere al Punto 2: Dettagliare e mostrare l'esempio di attribuzione TMDB.
+3. Chiarire al Punto 3: Specificare l'interazione tra ricerca e filtri.
+4. Completare il Punto 4 (Mockup): Caricare i mockup e inserire i link.
+5. Completare il Punto 6 (Chat AI): Esportare e inserire le chat AI e inserire i link.
+6. Struttura File: Aggiornare la gerarchia dei file nel README includendo la cartella mockup.
+7. Note Consegna: Chiarire che la sezione "Informazioni per lo sviluppo" è per la fase successiva.
+Una volta completati questi passaggi, il documento di progettazione sarà solido e pronto per la valutazione.
+User prompt: 1. la sezione è solo per categorizzare i film miglioreremo il resto
+User prompt: miglioralo: Nel footer dell'applicazione inseriremo il logo ufficiale di TMDB insieme alla scritta
+obbligatoria: “This product uses the TMDB API but is not endorsed or certified by TMDB.” In questo modo
+indicheremo chiaramente da dove provengono i dati utilizzati nel sito, rispettando le condizioni d'uso e le
+regole di attribuzione richieste da TMDB.
+Response: Ecco tre opzioni per migliorarlo, a seconda dello stile che preferisci per il README:
+Opzione 1: Più fluida e naturale (consigliata)
+Nel footer dell'applicazione inseriremo il logo ufficiale di TMDB accompagnato dalla dicitura obbligatoria:
+“This product uses the TMDB API but is not endorsed or certified by TMDB.” In questo modo chiariremo la
+provenienza dei dati e rispetteremo i requisiti di attribuzione e le condizioni d'uso di TMDB.
+Opzione 2: Più concisa e diretta
+Per rispettare le condizioni d'uso di TMDB, nel footer del sito mostreremo il logo ufficiale e la scritta
+obbligatoria: “This product uses the TMDB API but is not endorsed or certified by TMDB.”
+Opzione 3: Più formale / tecnica (stile documentazione)
+Al fine di garantire la corretta attribuzione della fonte dati nel rispetto delle linee guida e dei termini di
+servizio di TMDB, il footer includerà il logo ufficiale della piattaforma e la dichiarazione obbligatoria: “This
+product uses the TMDB API but is not endorsed or certified by TMDB.”
+Cosa è stato migliorato rispetto alla bozza:
+● Ridotta la ripetizione tra "indicheremo chiaramente da dove provengono i dati" e "regole di
+attribuzione".
+● Reso il fraseggio più scorrevole e coerente con il tono di una documentazione tecnica.
+Quale di queste varianti si adatta meglio al resto del vostro README?
