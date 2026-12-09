@@ -153,10 +153,7 @@ gruppo_Armeni_Maurini_Spera_Progetto2/
 
 
 ## 4. Mockup e wireframe (Spera)
-spera
-
-
-
+aggiunte come file 
 
 
 ## 5. Tecnologie previste (Armeni)
