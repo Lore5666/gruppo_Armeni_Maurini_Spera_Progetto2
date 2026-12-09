@@ -62,6 +62,8 @@ Errori: intercettazione di problemi di rete, risposte non valide o errori del se
 Condizioni di attribuzione, limiti e vincoli tecnici
 L’utilizzo di TMDB richiede di indicare esplicitamente la fonte dei dati all’interno dell’applicazione web e nel file README.md, seguendo le linee guida ufficiali. Restano fermi il vincolo di utilizzo non commerciale legato al progetto scolastico, il rispetto dei limiti di richieste previsti dal piano gratuito e la corretta gestione delle credenziali affinché non siano esposte impropriamente.
 
+Per rispettare le condizioni d'uso di TMDB, nel footer del sito mostreremo il logo ufficiale e la scritta obbligatoria: “This product uses the TMDB API but is not endorsed or certified by TMDB.”
+
 Fonti consultate
 Documentazione ufficiale TMDB API: https://developer.themoviedb.org/docs/getting-started
 
