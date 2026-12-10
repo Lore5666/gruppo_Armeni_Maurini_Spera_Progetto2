@@ -153,7 +153,7 @@ gruppo_Armeni_Maurini_Spera_Progetto2/
 
 
 ## 4. Mockup e wireframe (Spera)
-Presenti in progettazione/mockup/
+Presenti nella directory progettazione/mockup/
 
 
 ## 5. Tecnologie previste (Armeni)
@@ -175,7 +175,7 @@ Presenti in progettazione/mockup/
 
 
 ## 6. Chat e prompt AI usati nella progettazione (Maurini)
-Presenti in `progettazione/chat-ai/` 
+Presenti nella directory `progettazione/chat-ai/` 
 
 
 
