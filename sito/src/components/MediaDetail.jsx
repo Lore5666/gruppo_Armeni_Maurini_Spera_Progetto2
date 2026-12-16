@@ -34,7 +34,12 @@ export default function MediaDetail({ item, fav, onBack }) {
           {d.tagline && <p className="tagline">{d.tagline}</p>}
           <p className="meta">{meta}</p>
           <h2>Trama</h2>
-          <p className="plot">{d.overview || 'Trama non disponibile in italiano.'}</p>
+          {d.overview
+            ? <p className="plot">{d.overview}</p>
+            : <>
+                <p className="note">Trama non disponibile in italiano.</p>
+                {d.overviewEn && <p className="plot" lang="en">{d.overviewEn}</p>}
+              </>}
           <h2>Autori</h2>
           {d.cast.length ? (
             <ul className="cast">{d.cast.map(c => (

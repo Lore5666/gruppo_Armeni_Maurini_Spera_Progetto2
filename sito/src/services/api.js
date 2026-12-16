@@ -20,6 +20,7 @@ const norm = (r, type) => ({
   year: (r.release_date || r.first_air_date || '').slice(0, 4),
   poster: r.poster_path, genreIds: r.genre_ids || [],
   popularity: r.popularity || 0, vote: r.vote_average || 0,
+  backdrop: r.backdrop_path, overview: r.overview || '',
 });
 const isMedia = r => r.media_type === 'movie' || r.media_type === 'tv';
 
@@ -57,14 +58,44 @@ export async function getDetail(type, id) {
   const d = await api(`/${type}/${id}`, { append_to_response: 'credits,videos', include_video_language: 'it,en,null' });
   const vids = (d.videos?.results || []).filter(v => v.site === 'YouTube');
   const tr = vids.find(v => v.type === 'Trailer') || vids[0];
+  let overviewEn = '';
+  if (!d.overview) {
+    try { overviewEn = (await api(`/${type}/${id}`, { language: 'en-US' })).overview || ''; }
+    catch { /* la trama in inglese è facoltativa */ }
+  }
   return {
     ...norm(d, type),
     genreIds: (d.genres || []).map(g => g.id), genres: (d.genres || []).map(g => g.name),
-    overview: d.overview, tagline: d.tagline, original: d.original_title || d.original_name,
+    overview: d.overview, overviewEn, tagline: d.tagline, original: d.original_title || d.original_name,
     runtime: d.runtime || (d.episode_run_time || [])[0], seasons: d.number_of_seasons, status: d.status,
     cast: (d.credits?.cast || []).slice(0, 12).map(c => ({ id: c.id, name: c.name, role: c.character, photo: c.profile_path })),
     creators: type === 'tv' ? (d.created_by || []).map(c => c.name)
       : (d.credits?.crew || []).filter(c => c.job === 'Director').map(c => c.name),
     trailer: tr ? `https://www.youtube.com/watch?v=${tr.key}` : null,
+  };
+}
+
+const list = (path, kind, params) =>
+  api(path, params).then(d => d.results.filter(r => kind || isMedia(r)).map(r => norm(r, kind)));
+
+export async function getHome() {
+  const [week, day, movies, shows, kids, soon] = await Promise.all([
+    list('/trending/all/week'),
+    list('/trending/all/day'),
+    list('/movie/popular', 'movie'),
+    list('/tv/popular', 'tv'),
+    list('/discover/movie', 'movie', { with_genres: '16|10751', sort_by: 'popularity.desc', include_adult: 'false' }),
+    list('/movie/upcoming', 'movie', { region: 'IT' }),
+  ]);
+  return {
+    hero: week.filter(i => i.backdrop).slice(0, 5),
+    rows: [
+      { key: 'week', title: 'I titoli del momento', items: week },
+      { key: 'top', title: 'Top 10 titoli di oggi', items: day.slice(0, 10), ranked: true },
+      { key: 'movies', title: 'Film popolari', items: movies },
+      { key: 'tv', title: 'Serie TV popolari', items: shows },
+      { key: 'kids', title: 'Per i più piccoli', items: kids },
+      { key: 'soon', title: 'In arrivo', items: soon },
+    ],
   };
 }

@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useState } from 'react';
-import { getCatalog, getGenres } from './services/api';
+import { getCatalog, getGenres, getHome } from './services/api';
 import { useFavorites } from './services/favorites';
 import Header from './components/Header';
 import SearchFilters from './components/SearchFilters';
 import CatalogGrid from './components/CatalogGrid';
-import MediaDetail from './components/MediaDetail'
+import HomeView from './components/HomeView';
+import MediaDetail from './components/MediaDetail';
 import Footer from './components/Footer';
 import './styles/style.css';
 
@@ -22,15 +23,27 @@ export default function App() {
   const [items, setItems] = useState([]);
   const [status, setStatus] = useState('loading');
   const [error, setError] = useState('');
+  const [home, setHome] = useState({ data: null, status: 'loading', error: '' });
   const [tick, setTick] = useState(0);
   const fav = useFavorites();
-  const change = p => { setView(null); setF(o => ({ ...o, ...p })); };
+  const isHome = !f.query && f.type === 'all' && !f.genre;
+  const isFavTab = f.type === 'fav';
+  const change = p => { if (isHome) window.scrollTo({ top: 0 }); setView(null); setF(o => ({ ...o, ...p })); };
   const reset = () => { setView(null); setF(INITIAL); };
 
   useEffect(() => { getGenres().then(setGenres).catch(() => {}); }, []);
 
   useEffect(() => {
-    if (f.type === 'fav') return;
+    if (!isHome || home.data) return;
+    let off = false; setHome(h => ({ ...h, status: 'loading' }));
+    getHome()
+      .then(d => { if (!off) setHome({ data: d, status: 'ok', error: '' }); })
+      .catch(e => { if (!off) setHome({ data: null, status: 'error', error: e.message }); });
+    return () => { off = true; };
+  }, [isHome, tick, home.data]);
+
+  useEffect(() => {
+    if (isHome || isFavTab) return;
     let off = false; setStatus('loading');
     const t = setTimeout(() => {
       getCatalog(f)
@@ -38,9 +51,8 @@ export default function App() {
         .catch(e => { if (!off) { setError(e.message); setStatus('error'); } });
     }, 300);
     return () => { off = true; clearTimeout(t); };
-  }, [f.query, f.type, f.genre, tick]);
+  }, [f.query, f.type, f.genre, isHome, tick]);
 
-  const isFavTab = f.type === 'fav';
   const shown = useMemo(() => {
     const q = f.query.trim().toLowerCase();
     const base = isFavTab
@@ -49,16 +61,32 @@ export default function App() {
     return [...base].sort(SORT[f.sort]);
   }, [items, fav.list, f, isFavTab]);
 
+  const retry = () => setTick(t => t + 1);
+
   return (
     <>
       <Header query={f.query} onQuery={q => change({ query: q })} onHome={reset} favCount={fav.list.length} favActive={isFavTab} onFav={() => change({ type: isFavTab ? 'all' : 'fav' })} />
       {view ? <MediaDetail item={view} fav={fav} onBack={() => setView(null)} /> : (
-        <main>
-          <SearchFilters f={f} genres={genres} onChange={change} onReset={reset} />
-          <h1 className="title">{f.query ? `Risultati per “${f.query}”` : isFavTab ? 'I tuoi preferiti' : 'Risultati più popolari'}</h1>
-          <CatalogGrid items={shown} status={isFavTab ? 'ok' : status} error={error}
-            onRetry={() => setTick(t => t + 1)} onOpen={setView} onReset={reset} isFav={fav.has} />
-        </main>
+        <>
+          {isHome ? (
+            <>
+              <HomeView home={home} onRetry={retry} onOpen={setView} isFav={fav.has} />
+              <section className="top below">
+                <h2 className="rowtitle">Esplora per categoria</h2>
+                <SearchFilters f={f} genres={genres} onChange={change} onReset={reset} />
+              </section>
+            </>
+          ) : (
+            <>
+              <section className="top"><SearchFilters f={f} genres={genres} onChange={change} onReset={reset} /></section>
+              <main>
+                <h1 className="title">{f.query ? `Risultati per “${f.query}”` : isFavTab ? 'I tuoi preferiti' : 'Risultati più popolari'}</h1>
+                <CatalogGrid items={shown} status={isFavTab ? 'ok' : status} error={error}
+                  onRetry={retry} onOpen={setView} onReset={reset} isFav={fav.has} />
+              </main>
+            </>
+          )}
+        </>
       )}
       <Footer />
     </>
