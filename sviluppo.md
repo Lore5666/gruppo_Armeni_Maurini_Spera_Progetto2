@@ -1,2 +1,1 @@
-
-nedndnnjlcnjndinejn n d v 
+#Organizzazione e svolgimento del progetto
