@@ -7,6 +7,7 @@ Progetto per la creazione di una web app che permette di cercare, filtrare e con
 
 ---
 
+
 ## 1. Obiettivo del progetto
 **Responsabile: Spera**
 
