@@ -112,6 +112,7 @@ main {
 }
 
 /* Icona SVG incorporata nel campo di ricerca tramite data URI. */
+/* Campo di ricerca: l'icona è incorporata come SVG nel background. */
 .search input {
     width:100%;
     padding:11px 18px 11px 46px;
@@ -248,6 +249,7 @@ button.on {
 }
 
 /* Freccia personalizzata: sostituisce l’aspetto nativo del select. */
+/* Select personalizzata: rimuove lo stile nativo e usa una freccia SVG. */
 .filters select {
     appearance:none;
     padding:9px 36px 9px 14px;
@@ -347,6 +349,7 @@ button.on {
 }
 
 /* Overlay sfumato mostrato al passaggio del mouse sulla locandina. */
+/* Overlay sfumato sulla copertina, mostrato al passaggio del mouse. */
 .thumb::after {
     content: "";
     position:absolute;
@@ -419,6 +422,8 @@ button.on {
     text-shadow:0 2px 8px rgba(0,0,0,.6)
 }
 
+/* Segnaposto visualizzato quando un contenuto non ha una locandina. */
+
 .noposter {
     display:grid;
     place-items:center;
@@ -437,6 +442,8 @@ button.on {
     border-radius:50%
 }
 
+/* Animazione d'ingresso delle card, con comparsa e movimento verticale. */
+
 @keyframes rise {
     from {
         opacity:0;
@@ -450,6 +457,8 @@ button.on {
 
 /* Caricamento e stati */
 
+/* Scheletro animato mostrato durante il caricamento dei contenuti. */
+
 .skeleton {
     aspect-ratio:2/3;
     border-radius:var(--r);
@@ -457,6 +466,8 @@ button.on {
     background-size:300% 100%;
     animation:sh 1.4s linear infinite
 }
+
+/* Animazione del gradiente degli scheletri di caricamento. */
 
 @keyframes sh {
     to {
@@ -510,6 +521,7 @@ button.on {
 }
 
 /* Locandina sticky nella vista desktop; torna statica su smartphone. */
+/* Locandina grande nel dettaglio; resta sticky sui layout desktop. */
 .big {
     aspect-ratio:2/3;
     border-radius:var(--r);
@@ -570,6 +582,8 @@ button.on {
     margin:0
 }
 
+/* Elenco orizzontale del cast, con scorrimento e snap sugli elementi. */
+
 .cast {
     list-style:none;
     padding:0;
@@ -611,6 +625,8 @@ button.on {
 .cast span {
     color:var(--mute)
 }
+
+/* Griglia di definizione per i dati tecnici del film o della serie. */
 
 .facts {
     display:grid;
@@ -688,6 +704,8 @@ footer a:hover {
 
 /* Tablet */
 
+/* Adattamenti del layout per tablet e schermi medi. */
+
 @media(max-width:1000px) {
     .detail-top {
         grid-template-columns:240px 1fr;
@@ -700,6 +718,8 @@ footer a:hover {
 }
 
 /* Smartphone */
+
+/* Adattamenti del layout per smartphone. */
 
 @media(max-width:700px) {
     main {
@@ -790,6 +810,8 @@ footer a:hover {
     }
 }
 
+/* Disattiva animazioni e transizioni per chi preferisce movimento ridotto. */
+
 @media(prefers-reduced-motion:reduce) {
     * {
         animation:none!important;
@@ -844,6 +866,7 @@ footer a:hover {
 }
 
 /* Pulsante Play decorativo, visibile solo in hover. */
+/* Pulsante Play decorativo centrato sulla copertina durante l'hover. */
 .thumb::before {
     content: "▶";
     position:absolute;
@@ -945,11 +968,14 @@ html,body {
 }
 
 /* Due gradienti sovrapposti: leggibilità del testo e dissolvenza inferiore. */
+/* Doppio gradiente sopra il banner per mantenere leggibili i testi. */
 .hero-shade {
     position:absolute;
     inset:0;
     background:linear-gradient(90deg,rgba(10,12,17,.94) 0%,rgba(10,12,17,.6) 38%,rgba(10,12,17,.05) 72%),linear-gradient(0deg,var(--bg) 0%,transparent 38%)
 }
+
+/* Contenitore assoluto del titolo, dei metadati e delle azioni del banner. */
 
 .hero-body {
     position:absolute;
@@ -1005,6 +1031,8 @@ html,body {
 .glass:hover {
     background:rgba(255,255,255,.24)
 }
+
+/* Indicatori cliccabili che rappresentano le slide del banner. */
 
 .dots {
     position:absolute;
@@ -1063,6 +1091,8 @@ html,body {
 .rowwrap {
     position:relative
 }
+
+/* Fila orizzontale di contenuti con scorrimento e aggancio alle card. */
 
 .track {
     list-style:none;
@@ -1178,6 +1208,7 @@ html,body {
 }
 
 @media(hover:none) {
+    /* Frecce laterali per scorrere la fila; compaiono al passaggio del mouse. */
     .arrow {
         display:none
     }
@@ -1199,6 +1230,7 @@ html,body {
 }
 
 /* Numero della Top 10 sovrapposto alla locandina. */
+/* Numero sovrapposto alla locandina nella classifica Top 10. */
 .rank {
     flex:0 0 auto;
     margin-right:calc(var(--pw) * -.28);
@@ -1342,6 +1374,8 @@ html,body {
     cursor: wait;
 }
 
+/* Notifica temporanea fissata in basso al centro della schermata. */
+
 .toast {
     position: fixed;
     bottom: 28px;
@@ -1355,6 +1389,8 @@ html,body {
     box-shadow: var(--shadow);
     transform: translateX(-50%);
 }
+
+/* Nasconde il testo del pulsante casuale sugli schermi molto piccoli. */
 
 @media (max-width: 640px) {
     .randbtn span {
