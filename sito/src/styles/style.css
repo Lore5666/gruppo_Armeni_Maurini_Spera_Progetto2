@@ -590,3 +590,8 @@ button.on {
   
 /* Fix: il logo non deve sparire in hover (la regola button:hover cancellava il gradiente) */
 .logo,.logo:hover,.logo:active{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;border:0;box-shadow:none}
+
+
+/* Fix Top 10: la fila non deve scorrere in verticale (i numeri enormi sforavano di pochi px) */
+.track{overflow-y:hidden;overscroll-behavior-x:contain}
+.rank{line-height:.7}
