@@ -470,15 +470,6 @@ button.on {
   opacity: 1;
 }
 
-.card strong {
-  display: -webkit-box;
-  margin-top: 8px;
-  overflow: hidden;
-  font: 600 .98rem/1.35 var(--sans);
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
-}
 
 .meta {
   color: var(--mute);
