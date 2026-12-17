@@ -10,3 +10,17 @@
   --ease:cubic-bezier(.2,.7,.2,1);
   color-scheme:dark;
 }
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;
+  background:radial-gradient(900px 500px at 85% -10%,rgba(255,106,61,.22),transparent 60%),
+             radial-gradient(800px 480px at -10% 10%,rgba(139,139,255,.2),transparent 60%),var(--bg);
+  background-attachment:fixed;min-height:100vh}
+h1,h2,.logo{font-family:var(--serif);letter-spacing:-.01em}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer;transition:transform .2s var(--ease),background .2s,border-color .2s,box-shadow .2s,color .2s}
+button:active{transform:scale(.97)}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+::selection{background:var(--ember);color:#fff}
+main{max-width:1240px;margin:0 auto;padding:20px 20px 8px}
