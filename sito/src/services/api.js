@@ -138,3 +138,70 @@ export async function getCatalog({ query, type, genre }) {
 
   return lists.flat();
 }
+
+/* Funzione list(): recupera una lista di film o serie TV
+   e converte i risultati nel formato utilizzato dall'applicazione. */
+const list = (path, kind, params) =>
+  api(path, params).then(d =>
+    d.results
+      .filter(r => kind || isMedia(r))
+      .map(r => norm(r, kind))
+  );
+
+/* Funzione getHome(): recupera i contenuti principali della homepage,
+   organizzandoli in diverse sezioni come tendenze, film, serie TV,
+   contenuti per bambini e prossime uscite. */
+export async function getHome() {
+  const [week, day, movies, shows, kids, soon] = await Promise.all([
+    list('/trending/all/week'),
+    list('/trending/all/day'),
+    list('/movie/popular', 'movie'),
+    list('/tv/popular', 'tv'),
+    list('/discover/movie', 'movie', {
+      with_genres: '16|10751',
+      sort_by: 'popularity.desc',
+      include_adult: 'false'
+    }),
+    list('/movie/upcoming', 'movie', {
+      region: 'IT'
+    }),
+  ]);
+
+  return {
+    hero: week.filter(i => i.backdrop).slice(0, 5),
+
+    rows: [
+      {
+        key: 'week',
+        title: 'I titoli del momento',
+        items: week
+      },
+      {
+        key: 'top',
+        title: 'Top 10 titoli di oggi',
+        items: day.slice(0, 10),
+        ranked: true
+      },
+      {
+        key: 'movies',
+        title: 'Film popolari',
+        items: movies
+      },
+      {
+        key: 'tv',
+        title: 'Serie TV popolari',
+        items: shows
+      },
+      {
+        key: 'kids',
+        title: 'Per i più piccoli',
+        items: kids
+      },
+      {
+        key: 'soon',
+        title: 'In arrivo',
+        items: soon
+      },
+    ],
+  };
+}
