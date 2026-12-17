@@ -61,3 +61,80 @@ const norm = (r, type) => ({
 
 const isMedia = r =>
   r.media_type === 'movie' || r.media_type === 'tv';
+
+/* Funzione getGenres(): recupera i generi di film e serie TV,
+   li unisce ed elimina eventuali duplicati. */
+export async function getGenres() {
+  const [m, t] = await Promise.all([
+    api('/genre/movie/list'),
+    api('/genre/tv/list')
+  ]);
+
+  const map = new Map();
+
+  [...m.genres, ...t.genres].forEach(g =>
+    map.set(g.id, g.name)
+  );
+
+  return [...map]
+    .map(([id, name]) => ({ id, name }))
+    .sort((a, b) => a.name.localeCompare(b.name, 'it'));
+}
+
+/* Funzione getCatalog(): recupera film e serie TV dal catalogo TMDB,
+   gestendo la ricerca per titolo, i filtri per genere e tipologia
+   e la categoria dei contenuti per bambini. */
+export async function getCatalog({ query, type, genre }) {
+  if (query) {
+    const d = await api('/search/multi', {
+      query,
+      include_adult: 'false'
+    });
+
+    return d.results
+      .filter(isMedia)
+      .map(r => norm(r))
+      .filter(i =>
+        (type === 'all' || type === 'kids' || i.type === type) &&
+        (!genre || i.genreIds.includes(+genre)) &&
+        (type !== 'kids' ||
+          i.genreIds.some(g => KIDS_IDS.includes(g)))
+      );
+  }
+
+  if (type === 'all' && !genre) {
+    const d = await api('/trending/all/week');
+
+    return d.results
+      .filter(isMedia)
+      .map(r => norm(r));
+  }
+
+  const kinds =
+    type === 'movie' || type === 'tv'
+      ? [type]
+      : ['movie', 'tv'];
+
+  const lists = await Promise.all(
+    kinds.map(async k => {
+      const p = {
+        sort_by: 'popularity.desc',
+        include_adult: 'false'
+      };
+
+      if (type === 'kids') {
+        p.with_genres = genre
+          ? `${genre},${k === 'movie' ? 10751 : 10762}`
+          : KIDS[k];
+      } else if (genre) {
+        p.with_genres = genre;
+      }
+
+      const d = await api(`/discover/${k}`, p);
+
+      return d.results.map(r => norm(r, k));
+    })
+  );
+
+  return lists.flat();
+}
