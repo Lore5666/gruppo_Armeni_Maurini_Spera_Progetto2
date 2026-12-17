@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { getCatalog, getGenres, getHome } from './services/api';
+import { getCatalog, getGenres, getHome, getRandom } from './services/api';
 import { useFavorites } from './services/favorites';
 import Header from './components/Header';
 import SearchFilters from './components/SearchFilters';
@@ -25,6 +25,7 @@ export default function App() {
   const [error, setError] = useState('');
   const [home, setHome] = useState({ data: null, status: 'loading', error: '' });
   const [tick, setTick] = useState(0);
+  const [rnd, setRnd] = useState({ busy: false, error: '' });
   const fav = useFavorites();
   const isHome = !f.query && f.type === 'all' && !f.genre;
   const isFavTab = f.type === 'fav';
@@ -63,9 +64,23 @@ export default function App() {
 
   const retry = () => setTick(t => t + 1);
 
+  const surprise = async () => {
+    setRnd({ busy: true, error: '' });
+    try {
+      const it = await getRandom({ type: f.type, genre: f.genre });
+      window.scrollTo({ top: 0 });
+      setView(it);
+      setRnd({ busy: false, error: '' });
+    } catch (e) {
+      setRnd({ busy: false, error: e.message });
+      setTimeout(() => setRnd(r => ({ ...r, error: '' })), 4000);
+    }
+  };
+
   return (
     <>
-      <Header query={f.query} onQuery={q => change({ query: q })} onHome={reset} favCount={fav.list.length} favActive={isFavTab} onFav={() => change({ type: isFavTab ? 'all' : 'fav' })} />
+      <Header query={f.query} onQuery={q => change({ query: q })} onHome={reset} favCount={fav.list.length} favActive={isFavTab} onFav={() => change({ type: isFavTab ? 'all' : 'fav' })} onRandom={surprise} randomBusy={rnd.busy} />
+      {rnd.error && <div className="toast" role="alert">{rnd.error}</div>}
       {view ? <MediaDetail item={view} fav={fav} onBack={() => setView(null)} /> : (
         <>
           {isHome ? (

@@ -1,4 +1,3 @@
-
 const BASE = 'https://api.themoviedb.org/3';
 const KEY = import.meta.env.VITE_TMDB_API_KEY;
 export const IMG = 'https://image.tmdb.org/t/p/';
@@ -139,6 +138,53 @@ export async function getCatalog({ query, type, genre }) {
   return lists.flat();
 }
 
+/* Funzione getDetail(): recupera la scheda completa di un film o di una serie TV
+   (generi, durata, cast, regia/ideatori, trailer) con una sola chiamata. */
+export async function getDetail(type, id) {
+  const d = await api(`/${type}/${id}`, {
+    append_to_response: 'credits,videos',
+    include_video_language: 'it,en,null'
+  });
+
+  const vids = (d.videos?.results || []).filter(v => v.site === 'YouTube');
+  const tr = vids.find(v => v.type === 'Trailer') || vids[0];
+
+  let overviewEn = '';
+  if (!d.overview) {
+    try {
+      overviewEn = (await api(`/${type}/${id}`, { language: 'en-US' })).overview || '';
+    } catch {
+      /* la trama in inglese è facoltativa */
+    }
+  }
+
+  return {
+    ...norm(d, type),
+    genreIds: (d.genres || []).map(g => g.id),
+    genres: (d.genres || []).map(g => g.name),
+    overview: d.overview,
+    overviewEn,
+    tagline: d.tagline,
+    original: d.original_title || d.original_name,
+    runtime: d.runtime || (d.episode_run_time || [])[0],
+    seasons: d.number_of_seasons,
+    status: d.status,
+    cast: (d.credits?.cast || []).slice(0, 12).map(c => ({
+      id: c.id,
+      name: c.name,
+      role: c.character,
+      photo: c.profile_path
+    })),
+    creators:
+      type === 'tv'
+        ? (d.created_by || []).map(c => c.name)
+        : (d.credits?.crew || [])
+            .filter(c => c.job === 'Director')
+            .map(c => c.name),
+    trailer: tr ? `https://www.youtube.com/watch?v=${tr.key}` : null,
+  };
+}
+
 /* Funzione list(): recupera una lista di film o serie TV
    e converte i risultati nel formato utilizzato dall'applicazione. */
 const list = (path, kind, params) =>
@@ -204,4 +250,41 @@ export async function getHome() {
       },
     ],
   };
+}
+
+/* Funzione getRandom(): sceglie un film o una serie TV a caso tra i titoli
+   popolari, rispettando tipologia e genere selezionati nei filtri. */
+const pick = a => a[Math.floor(Math.random() * a.length)];
+
+export async function getRandom({ type = 'all', genre = '' } = {}) {
+  const k = type === 'movie' || type === 'tv' ? type : pick(['movie', 'tv']);
+
+  const p = {
+    sort_by: 'popularity.desc',
+    include_adult: 'false',
+    'vote_count.gte': '200'
+  };
+
+  if (type === 'kids') {
+    p.with_genres = genre
+      ? `${genre},${k === 'movie' ? 10751 : 10762}`
+      : KIDS[k];
+  } else if (genre) {
+    p.with_genres = genre;
+  }
+
+  const fetchPage = page => api(`/discover/${k}`, { ...p, page });
+
+  let d = await fetchPage(1 + Math.floor(Math.random() * 20));
+
+  // meno di 20 pagine per questa combinazione di filtri
+  if (!d.results.length) d = await fetchPage(1);
+
+  const res = d.results.filter(r => r.poster_path);
+
+  if (!res.length) {
+    throw new Error('Nessun titolo trovato con questi filtri.');
+  }
+
+  return norm(pick(res), k);
 }
