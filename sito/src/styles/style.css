@@ -585,3 +585,8 @@ button.on {
   .detail h2{margin-top:26px}
   .facts{grid-template-columns:1fr;gap:2px 0}.facts dd{margin-bottom:10px}
   .actions{flex-direction:column;align-items:stretch}.actions .btn,.actions button{justify-content:center;text-align:center}
+
+
+  
+/* Fix: il logo non deve sparire in hover (la regola button:hover cancellava il gradiente) */
+.logo,.logo:hover,.logo:active{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;border:0;box-shadow:none}
