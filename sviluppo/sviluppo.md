@@ -61,7 +61,7 @@ L'organizzazione del gruppo è iniziata in classe, dove abbiamo concordato di in
 ---
 
 ## 4. Screenshot intermedi dello sviluppo
-*(Inserire qui i file immagine effettivi caricati dentro `sviluppo/` o in una cartella `screenshots/` dedicata, verificando che i nomi corrispondano)*
+*Gli screenshot sono stati caricati dentro `sviluppo/` *
 
 * **Home e Hero Banner MediaHub:** schermata funzionante con barra di ricerca, pulsanti **"Sorprendimi"** e **Preferiti**, hero banner (*Avengers: Doomsday*, `2026`, voto `6.8`, pulsanti **"Guarda trailer"** e **"Altre info"**) e sezione **"I titoli del momento"**.
 * **Sviluppo API e logica JS (`api.js`, `favorites.js`):** normalizzazione dati, recupero unificato generi con `Promise.all` e hook `useFavorites()`.
