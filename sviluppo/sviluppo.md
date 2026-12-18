@@ -11,7 +11,7 @@
 L'organizzazione del gruppo è iniziata in classe, dove abbiamo concordato di incontrarci in biblioteca il **4 dicembre 2026** per avviare i lavori e definire la ripartizione dei compiti:
 
 * **Lorenzo Armeni (`Lore5666`):** funzionalità, architettura e flusso delle pagine; scelta delle tecnologie; realizzazione del front-end (HTML, CSS con design system *"Midnight Cinema"*, componenti React); configurazione di GitHub Pages e GitHub Actions.
-* **Edoardo Maurini:** analisi e integrazione delle API TMDB (`sito/src/services/api.js`), sviluppo della logica JavaScript (`sito/src/services/favorites.js`) e raccolta delle chat AI della prima parte di progettazione.
+* **Edoardo Maurini (`boomboomontopfrfr`):** analisi e integrazione delle API TMDB (`sito/src/services/api.js`), sviluppo della logica JavaScript (`sito/src/services/favorites.js`) e raccolta delle chat AI della prima parte di progettazione.
 * **Michele Spera (`michelespera`):** obiettivo del progetto, progettazione grafica e revisione mockup (`Mockup_del_sito.jpeg`, `Mockup_visto da telefono.jpeg`), controllo finale del `README.md`, guida all'avvio del sito e stesura di `sviluppo.md`.
 
 ---
