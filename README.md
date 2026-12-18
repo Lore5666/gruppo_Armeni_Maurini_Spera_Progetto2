@@ -8,7 +8,6 @@ Progetto per la creazione di una web app che permette di cercare, filtrare e con
 
 ---
 
-
 ## 1. Obiettivo del progetto
 **Responsabile: Spera**
 
@@ -59,7 +58,7 @@ L'API restituisce i dati in formato **JSON**. I principali campi utilizzabili so
 
 ### Come useremo le API nel sito
 
-Le richieste saranno gestite in JavaScript tramite `fetch`.
+Le richieste sono gestite in JavaScript tramite `fetch` all'interno del modulo `sito/src/services/api.js`.
 
 | Funzione del sito | Endpoint TMDB |
 |---|---|
@@ -68,21 +67,22 @@ Le richieste saranno gestite in JavaScript tramite `fetch`.
 | Ricerca generale | `/search/multi` |
 | Catalogo e filtri film | `/discover/movie` |
 | Catalogo e filtri serie TV | `/discover/tv` |
-| Dettagli e cast | Endpoint dedicati al dettaglio e ai crediti del titolo |
+| Elenco generi | `/genre/movie/list` e `/genre/tv/list` |
+| Dettagli, cast e trailer | Endpoint dedicati al dettaglio, ai crediti e ai video del titolo |
 
 ### Come verranno mostrati i dati
 
-- I risultati saranno mostrati in **card** con locandina, titolo, anno di uscita e genere.
-- Se manca una locandina, verrà mostrata un'immagine sostitutiva.
-- Selezionando una card si aprirà la scheda del titolo, con trama completa, genere, anno di uscita e cast principale.
+- I risultati sono mostrati in **card** con locandina, titolo, anno di uscita e genere.
+- Se manca una locandina, viene mostrata un'immagine sostitutiva.
+- Selezionando una card si apre la scheda del titolo, con trama completa, genere, anno di uscita, cast principale, trailer (quando disponibile) e pulsante per i preferiti.
 
 ### Caricamento ed errori
 
-Il sito gestirà tre situazioni:
+Il sito gestisce tre situazioni:
 
-- **Caricamento:** verrà mostrato un avviso o indicatore mentre si attende la risposta dell'API.
-- **Nessun risultato:** apparirà un messaggio che invita a modificare la ricerca o i filtri.
-- **Errore:** in caso di problemi di rete, risposte non valide o errori del servizio, verrà mostrato un messaggio comprensibile. Il resto della pagina dovrà continuare a funzionare.
+- **Caricamento:** viene mostrato un avviso o indicatore mentre si attende la risposta dell'API.
+- **Nessun risultato:** appare un messaggio che invita a modificare la ricerca o i filtri.
+- **Errore:** in caso di problemi di rete, risposte non valide o errori del servizio, viene mostrato un messaggio comprensibile. Il resto della pagina continua a funzionare.
 
 ### Condizioni d'uso
 
@@ -93,7 +93,7 @@ Per utilizzare TMDB bisogna:
 - Rispettare i limiti di richieste del piano gratuito.
 - Non esporre le credenziali API.
 
-Nel footer del sito mostreremo il logo ufficiale e la dicitura richiesta:
+Nel footer del sito mostriamo la dicitura richiesta:
 
 > This product uses the TMDB API but is not endorsed or certified by TMDB.
 
@@ -104,177 +104,206 @@ Nel footer del sito mostreremo il logo ufficiale e la dicitura richiesta:
 
 ### Funzionalità previste
 
-- **Catalogo iniziale:** appena si apre il sito compare una lista di film e serie TV popolari/di tendenza, così la pagina non parte vuota.
-- **Barra di ricerca:** permette di cercare un film o una serie TV scrivendo il titolo.
-- **Filtri:** possibilità di filtrare i risultati per tipologia (*Tutti*, *Film*, *Serie TV*) e per genere, anche insieme alla ricerca.
+- **Catalogo iniziale e Hero Banner:** appena si apre il sito compaiono un banner in primo piano con i titoli del momento e caroselli tematici, così la pagina non parte vuota.
+- **Barra di ricerca e funzione "Sorprendimi":** permette di cercare un film o una serie TV scrivendo il titolo, oppure di aprire rapidamente un contenuto consigliato.
+- **Filtri:** possibilità di filtrare i risultati per tipologia (*Tutti*, *Film*, *Serie TV*, *Bambini*) e per genere, anche insieme alla ricerca.
 - **Lista dei risultati:** mostra i titoli sotto forma di schede (card) con locandina, titolo, tipologia (film o serie), anno di uscita e generi principali.
-- **Scheda di dettaglio:** cliccando su un film o una serie si apre la sua pagina/vista completa con locandina, titolo, trama, cast principale, genere e anno di uscita.
+- **Scheda di dettaglio:** cliccando su un film o una serie si apre la sua vista completa con locandina, titolo, trama, cast principale, genere, anno di uscita, trailer e salvataggio nei preferiti (`localStorage`).
 - **Gestione caricamento, risultati vuoti ed errori:** mentre carica i dati dall'API si vede un avviso/spinner di caricamento; se non trova nulla esce un messaggio che avvisa l'utente e permette di resettare i filtri; se salta la rete o l'API dà errore compare un messaggio chiaro con il tasto per riprovare.
 - **Navigazione chiara:** passaggio semplice tra la schermata principale (ricerca + filtri + risultati) e la scheda di dettaglio, con un tasto per tornare indietro mantenendo i filtri già selezionati.
 
 ### Architettura
 
-Per tenere ordinato il progetto abbiamo deciso di strutturarlo come **Single Page Application (SPA)** divisa in componenti, separando la parte grafica dalla logica che fa le chiamate `fetch` all'API.
+Per tenere ordinato il progetto abbiamo deciso di strutturarlo come **Single Page Application (SPA)** divisa in componenti React, separando la parte grafica dalla logica che fa le chiamate `fetch` all'API (`sito/src/services/api.js`) e dalla gestione dei preferiti (`sito/src/services/favorites.js`).
 
 ### Albero dei componenti e delle sezioni del sito
 
 ```text
-MediaHub (App)
-├── Header
+MediaHub (App.jsx)
+├── Header (Header.jsx)
 │   ├── Logo / Titolo "MediaHub" (clic per tornare alla home)
-│   └── Link / indicatore vista corrente
+│   ├── Barra di ricerca
+│   ├── Pulsante "Sorprendimi"
+│   └── Contatore Preferiti
 │
-├── Corpo principale
-│   ├── Gestione stati
-│   │   ├── Caricamento
-│   │   ├── Errore
-│   │   ├── Nessun risultato
-│   │   └── Dati pronti
+├── Corpo principale (gestione stati: caricamento, errore, nessun risultato, dati pronti)
+│   ├── Vista Home (HomeView.jsx)
+│   │   ├── Hero Banner in primo piano (Hero.jsx)
+│   │   └── Caroselli orizzontali ("I titoli del momento", ecc. — Carousel.jsx)
 │   │
 │   ├── Schermata Catalogo
-│   │   ├── Barra di ricerca (input testo + tasto cerca/svuota)
-│   │   ├── Sezione Filtri
-│   │   │   ├── Filtro Tipologia (Tutti / Film / Serie TV)
-│   │   │   ├── Filtro Genere
-│   │   │   └── Tasto Reset filtri
-│   │   └── Griglia Risultati
-│   │       └── Card singolo titolo (locandina, titolo, film/serie, anno, genere)
+│   │   ├── Filtri Tipologia (Tutti / Film / Serie TV / Bambini), Genere e Reset (SearchFilters.jsx)
+│   │   └── Griglia Risultati (CatalogGrid.jsx)
+│   │       └── Card singolo titolo (MediaCard.jsx)
 │   │
-│   └── Schermata Dettaglio
+│   └── Schermata Dettaglio (MediaDetail.jsx)
 │       ├── Tasto "Torna ai risultati"
-│       ├── Locandina grande
-│       ├── Dati principali (titolo, film/serie, anno di uscita, generi)
-│       ├── Trama
+│       ├── Locandina, titolo, tipologia, anno di uscita, generi, valutazione
+│       ├── Trama e griglia dati tecnici (.facts)
+│       ├── Pulsanti "Guarda trailer" e Preferiti
 │       └── Cast principale (attori e ruoli)
 │
-└── Footer
-    └── Crediti progetto e fonte API
+└── Footer (Footer.jsx)
+    └── Crediti progetto e attribuzione obbligatoria TMDB API
 ```
 
-### Struttura delle cartelle
+### Struttura reale delle cartelle del repository
 
 ```text
 gruppo_Armeni_Maurini_Spera_Progetto2/
-├── README.md
-├── sviluppo.md
+├── .github/
+│   └── workflows/
+│       └── deploy.yml
 ├── progettazione/
-│   └── chat-ai/
-├── src/
-│   ├── App.jsx
-│   ├── main.jsx
-│   ├── components/
-│   │   ├── Header.jsx
-│   │   ├── SearchFilters.jsx
-│   │   ├── CatalogGrid.jsx
-│   │   ├── MediaCard.jsx
-│   │   ├── MediaDetail.jsx
-│   │   └── Footer.jsx
-│   ├── services/
-│   │   └── api.js
-│   └── styles/
-│       └── style.css
-├── index.html
-└── package.json
+│   ├── chat ai/
+│   │   └── chat-ai
+│   ├── mockup/
+│   │   ├── Mockup_del_sito.jpeg
+│   │   └── Mockup_visto da telefono.jpeg
+│   └── Software Design Document - MediaHub
+├── sito/
+│   ├── src/
+│   │   ├── components/
+│   │   │   ├── Carousel.jsx
+│   │   │   ├── CatalogGrid.jsx
+│   │   │   ├── Footer.jsx
+│   │   │   ├── Header.jsx
+│   │   │   ├── Hero.jsx
+│   │   │   ├── HomeView.jsx
+│   │   │   ├── MediaCard.jsx
+│   │   │   ├── MediaDetail.jsx
+│   │   │   └── SearchFilters.jsx
+│   │   ├── services/
+│   │   │   ├── api.js
+│   │   │   └── favorites.js
+│   │   ├── styles/
+│   │   │   └── style.css
+│   │   ├── App.jsx
+│   │   └── main.jsx
+│   ├── .gitignore
+│   ├── index.html
+│   ├── package.json
+│   ├── package-lock.json
+│   └── vite.config.js
+├── sviluppo/
+│   ├── spiegazioni dettagliate della rea...
+│   └── sviluppo.md
+└── README.md
 ```
 
 ### Flusso delle pagine e percorsi utente
 
-1. **Apertura del sito:** l'utente entra nella vista catalogo e vede header, barra di ricerca, filtri e i primi titoli caricati tramite API (oppure stato di caricamento / avviso di errore con riprova).
+1. **Apertura del sito:** l'utente entra nella vista Home e vede header, barra di ricerca, Hero Banner in primo piano e i primi titoli caricati tramite API (oppure stato di caricamento / avviso di errore con riprova).
 2. **Ricerca diretta:** l'utente scrive un titolo nella barra di ricerca e la lista si aggiorna; se non ci sono corrispondenze compare l'avviso "Nessun risultato trovato" con reset.
-3. **Filtraggio per tipologia e genere:** l'utente sceglie tipologia (*Tutti*, *Film*, *Serie TV*) e/o genere per filtrare la griglia, con aggiornamento dei risultati o avviso se vuoto.
-4. **Apertura dettaglio:** cliccando su una card si apre la scheda del titolo con locandina, trama, cast, genere e anno di uscita.
-5. **Ritorno ai risultati:** cliccando su "Torna ai risultati" (o sul logo) si rientra nella griglia mantenendo ricerca e filtri attivi.
+3. **Filtraggio per tipologia e genere:** l'utente sceglie tipologia (*Tutti*, *Film*, *Serie TV*, *Bambini*) e/o genere per filtrare la griglia, con aggiornamento dei risultati o avviso se vuoto.
+4. **Apertura dettaglio:** cliccando su una card si apre la scheda del titolo con locandina, trama, cast, genere, anno di uscita, trailer e salvataggio nei preferiti.
+5. **Ritorno ai risultati:** cliccando su "Torna ai risultati" (o sul logo) si rientra nella vista precedente mantenendo ricerca e filtri attivi.
 
 ---
 
 ## 4. Mockup e wireframe
 **Responsabile: Spera**
 
-Presenti nella directory `progettazione/mockup/`.
+Presenti nella directory `progettazione/mockup/`:
+- `Mockup_del_sito.jpeg`
+- `Mockup_visto da telefono.jpeg`
 
 ---
 
 ## 5. Tecnologie previste
 **Responsabile: Armeni**
 
-- **React:** per costruire l'interfaccia a componenti (header, ricerca/filtri, griglia, card, dettaglio, footer) e gestire gli stati dell'app (ricerca, tipologia, genere, titolo selezionato, caricamento, assenza risultati ed errori).
-- **JavaScript (ES6+):** per la logica applicativa, le richieste asincrone con `fetch` all'API e la gestione/filtraggio dei dati (locandina, trama, cast, genere, anno).
+- **React (con Vite):** per costruire l'interfaccia a componenti e gestire gli stati dell'app (ricerca, tipologia, genere, titolo selezionato, caricamento, assenza risultati, errori e preferiti).
+- **JavaScript (ES6+):** per la logica applicativa, le richieste asincrone con `fetch` all'API TMDB, la normalizzazione dei dati e la persistenza in `localStorage`.
 - **HTML5:** per la struttura semantica dell'applicazione e i controlli di ricerca e navigazione.
-- **CSS3:** per la grafica, la leggibilità e il layout responsive su desktop e mobile.
-- **Git e GitHub:** per il controllo versione, i commit di gruppo e la documentazione del progetto.
+- **CSS3:** per il design system *"Midnight Cinema"* (tema scuro, variabili `:root`, tipografia `Fraunces` e `Inter`), la leggibilità e il layout responsive su desktop e mobile.
+- **Git, GitHub e GitHub Pages (GitHub Actions):** per il controllo versione, i commit di gruppo, la documentazione del progetto e la pubblicazione online automatizzata.
 
 ---
 
 ## 6. Chat e prompt AI usati nella progettazione
 **Responsabile: Maurini**
 
-Presenti nella directory `progettazione/chat-ai/`.
+Presenti nella directory `progettazione/chat ai/`.
 
 ---
 
 ## 7. Informazioni per lo sviluppo – Consegna 2
 
-- Per avviare un progetto **React con Vite** dal terminale (o dal terminale integrato di VS Code), i passaggi cambiano a seconda che tu stia **creando un nuovo progetto** o **avviando un repository già esistente**.
+### Sito pubblicato online
+Il progetto **MediaHub** è compilato e pubblicato automaticamente tramite **GitHub Actions** e **GitHub Pages**:
+- **URL pubblico:** https://lore5666.github.io/gruppo_Armeni_Maurini_Spera_Progetto2/
+- **Workflow di deploy:** `.github/workflows/deploy.yml` (ad ogni `push` sul branch `main`, GitHub esegue `npm ci`, `npm run build` dentro `sito/` e aggiorna automaticamente la pagina online).
 
 ---
 
-### 1. Se il progetto è già clonato (es. dal repo del gruppo)
+### Istruzioni per l'avvio in locale
 
-1. Entra nella cartella che contiene `package.json` (se nel repo è sotto `sito/`, ad esempio `cd sito`).
-2. Installa le dipendenze (la prima volta o dopo modifiche a `package.json`):
-```bash
-npm install
+Il codice sorgente dell'applicazione React (creata con **Vite**) si trova all'interno della sottocartella **`sito/`**.
 
-```
+1. **Clonare il repository ed entrare nella cartella del progetto web:**
+   ```bash
+   git clone https://github.com/Lore5666/gruppo_Armeni_Maurini_Spera_Progetto2.git
+   cd gruppo_Armeni_Maurini_Spera_Progetto2/sito
+   ```
 
+2. **Installare le dipendenze:**
+   ```bash
+   npm install
+   ```
 
-3. Avvia il server di sviluppo Vite:
-```bash
-npm run dev
+3. **Configurare la chiave API di TMDB (file `.env`):**
+   Creare un file chiamato `.env` direttamente dentro la cartella `sito/` (escluso da Git tramite `.gitignore`) e inserire la propria chiave API gratuita di TMDB:
+   ```env
+   VITE_TMDB_API_KEY=la_tua_chiave_api_tmdb
+   ```
+   *(Senza questo file, l'interfaccia si avvia ma le chiamate verso l'API TMDB non potranno essere autenticate).*
 
-```
+4. **Avviare il server di sviluppo locale:**
+   ```bash
+   npm run dev
+   ```
 
-
-4. Apri nel browser l'indirizzo mostrato nel terminale (di solito `http://localhost:5173`).
-
----
-
-### 2. Se devi creare un nuovo progetto React + Vite da zero
-
-```bash
-npm create vite@latest mio-sito -- --template react
-cd mio-sito
-npm install
-npm run dev
-
-```
-
-*(Se usate TypeScript, sostituisci `--template react` con `--template react-ts`.)*
+5. **Aprire l'applicazione nel browser:**
+   Aprire l'indirizzo locale mostrato nel terminale: `http://localhost:5173/gruppo_Armeni_Maurini_Spera_Progetto2/`.
 
 ---
 
-### 3. Comandi utili di Vite
-
-* **`npm run dev`**: avvia il server locale con Hot Module Replacement (aggiornamento istantaneo al salvataggio).
-* **`npm run build`**: genera la versione di produzione nella cartella `dist/`.
-* **`npm run preview`**: avvia in locale un server che mostra esattamente il risultato di `dist/` (utile per controllare la build prima di pubblicare su GitHub Pages).
+### Comandi disponibili (`sito/package.json`)
+- **`npm run dev`:** avvia il server di sviluppo Vite con *Hot Module Replacement* (aggiornamento istantaneo al salvataggio dei file).
+- **`npm run build`:** compila il progetto per la produzione generando i file statici ottimizzati nella cartella `sito/dist/`.
+- **`npm run preview`:** avvia un server locale per verificare in anteprima la build di produzione contenuta in `sito/dist/`.
 
 ---
 
-### Dettaglio importante per GitHub Pages
-
-Se il progetto è un *project site* su GitHub Pages (come un repository di gruppo con un sottopercorso), controlla `vite.config.js` (o `vite.config.ts`) e imposta `base` sul nome del repository, ad esempio:
+### Configurazione per GitHub Pages (`sito/vite.config.js`)
+Poiché il sito è pubblicato come *project site* su un sottopercorso di GitHub Pages, nel file `sito/vite.config.js` è stata impostata la proprietà `base` sul nome esatto del repository, così da garantire il corretto caricamento degli asset JavaScript e CSS:
 
 ```js
-import { defineConfig } from 'vite'
-import react from '@vitejs/plugin-react'
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
 
 export default defineConfig({
   plugins: [react()],
   base: '/gruppo_Armeni_Maurini_Spera_Progetto2/',
-})
-
+});
 ```
 
-Senza `base` allineato al percorso, dopo `npm run build` le risorse JS/CSS su GitHub Pages possono fallire il caricamento.
-- **API scelta, documentazione e condizioni d'uso:** *(da completare con link ufficiale e citazione/attribuzione dell'API)*
+---
+
+### API scelta, documentazione e condizioni d'uso
+- **Servizio utilizzato:** The Movie Database (**TMDB**) API v3
+- **Documentazione ufficiale:** https://developer.themoviedb.org/
+- **Guida introduttiva:** https://developer.themoviedb.org/docs/getting-started
+- **Portale ufficiale:** https://www.themoviedb.org
+- **Condizioni d'uso e sicurezza:** utilizzo didattico non commerciale; le credenziali API non sono pubblicate nel codice sorgente ma gestite in locale tramite `.env` e in produzione tramite **GitHub Repository Secrets** (`VITE_TMDB_API_KEY`).
+- **Attribuzione obbligatoria:**
+  > *This product uses the TMDB API but is not endorsed or certified by TMDB.*
+
+---
+
+### Documentazione aggiuntiva della Consegna 2
+- **Diario del processo di sviluppo:** [`sviluppo/sviluppo.md`](sviluppo/sviluppo.md) (cronologia degli incontri e delle sessioni, suddivisione ruoli, problemi risolti, screenshot intermedi e adattamenti ai mockup).
+- **Documentazione tecnica (SDD):** presente nella cartella `progettazione/`.
+- **Mockup e wireframe:** cartella `progettazione/mockup/` (`Mockup_del_sito.jpeg`, `Mockup_visto da telefono.jpeg`).
+- **Archivio chat e prompt AI:** cartella `progettazione/chat ai/`.
