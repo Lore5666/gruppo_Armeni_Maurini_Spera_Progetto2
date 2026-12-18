@@ -214,5 +214,67 @@ Presenti nella directory `progettazione/chat-ai/`.
 
 ## 7. Informazioni per lo sviluppo – Consegna 2
 
-- **Istruzioni per l'avvio:** *(da completare durante lo sviluppo del progetto)*
+- Per avviare un progetto **React con Vite** dal terminale (o dal terminale integrato di VS Code), i passaggi cambiano a seconda che tu stia **creando un nuovo progetto** o **avviando un repository già esistente**.
+
+---
+
+### 1. Se il progetto è già clonato (es. dal repo del gruppo)
+
+1. Entra nella cartella che contiene `package.json` (se nel repo è sotto `sito/`, ad esempio `cd sito`).
+2. Installa le dipendenze (la prima volta o dopo modifiche a `package.json`):
+```bash
+npm install
+
+```
+
+
+3. Avvia il server di sviluppo Vite:
+```bash
+npm run dev
+
+```
+
+
+4. Apri nel browser l'indirizzo mostrato nel terminale (di solito `http://localhost:5173`).
+
+---
+
+### 2. Se devi creare un nuovo progetto React + Vite da zero
+
+```bash
+npm create vite@latest mio-sito -- --template react
+cd mio-sito
+npm install
+npm run dev
+
+```
+
+*(Se usate TypeScript, sostituisci `--template react` con `--template react-ts`.)*
+
+---
+
+### 3. Comandi utili di Vite
+
+* **`npm run dev`**: avvia il server locale con Hot Module Replacement (aggiornamento istantaneo al salvataggio).
+* **`npm run build`**: genera la versione di produzione nella cartella `dist/`.
+* **`npm run preview`**: avvia in locale un server che mostra esattamente il risultato di `dist/` (utile per controllare la build prima di pubblicare su GitHub Pages).
+
+---
+
+### Dettaglio importante per GitHub Pages
+
+Se il progetto è un *project site* su GitHub Pages (come un repository di gruppo con un sottopercorso), controlla `vite.config.js` (o `vite.config.ts`) e imposta `base` sul nome del repository, ad esempio:
+
+```js
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
+
+export default defineConfig({
+  plugins: [react()],
+  base: '/gruppo_Armeni_Maurini_Spera_Progetto2/',
+})
+
+```
+
+Senza `base` allineato al percorso, dopo `npm run build` le risorse JS/CSS su GitHub Pages possono fallire il caricamento.
 - **API scelta, documentazione e condizioni d'uso:** *(da completare con link ufficiale e citazione/attribuzione dell'API)*
