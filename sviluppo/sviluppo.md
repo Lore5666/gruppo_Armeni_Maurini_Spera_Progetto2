@@ -1,93 +1,76 @@
 # Diario del Processo di Sviluppo — MediaHub
+
 **Repository:** `gruppo_Armeni_Maurini_Spera_Progetto2`  
-**Componenti del gruppo:** Lorenzo Armeni, Edoardo Maurini, Michele Spera  
+**Componenti del gruppo:** Lorenzo Armeni (`Lore5666`), Edoardo Maurini, Michele Spera (`michelespera`)  
 **Sito pubblicato online (GitHub Pages):** https://lore5666.github.io/gruppo_Armeni_Maurini_Spera_Progetto2/
 
 ---
 
 ## 1. Organizzazione del gruppo e suddivisione dei ruoli
 
-L'organizzazione del gruppo è iniziata in classe, dove abbiamo concordato di incontrarci in biblioteca il **4 dicembre 2026** per avviare i lavori. Durante questo primo incontro abbiamo definito la suddivisione dei compiti, assegnando i ruoli in base alle competenze e alle disponibilità di ciascun membro:
+L'organizzazione del gruppo è iniziata in classe, dove abbiamo concordato di incontrarci in biblioteca il **4 dicembre 2026** per avviare i lavori e definire la ripartizione dei compiti:
 
-* **Lorenzo Armeni (`Lore5666`):**
-  * Definizione delle funzionalità, dell'architettura e del flusso delle pagine.
-  * Selezione delle tecnologie per lo sviluppo (React, Vite, HTML5, CSS3, JavaScript).
-  * Realizzazione del front-end (HTML, CSS con design system *"Midnight Cinema"* e componenti React).
-  * Configurazione del repository, risoluzione dei problemi di build/deploy e pubblicazione del sito online tramite **GitHub Pages** e **GitHub Actions**.
-
-* **Edoardo Maurini:**
-  * Analisi e gestione delle **API di TMDB** (`src/services/api.js`).
-  * Sviluppo della logica in **JavaScript** (normalizzazione dei dati, recupero e unione dei generi, gestione preferiti in `src/services/favorites.js`).
-  * Gestione e raccolta delle **chat AI** relative alla prima parte di progettazione.
-
-* **Michele Spera (`michelespera`):**
-  * Definizione dell'obiettivo del progetto.
-  * Progettazione grafica iniziale e revisione dei **mockup e wireframe**.
-  * Controllo finale della completezza del `README.md`.
-  * Stesura della guida all'avvio del sito (in locale tramite React/Vite e online tramite GitHub Pages).
-  * Redazione e aggiornamento del diario di sviluppo (`sviluppo.md`) con attività giornaliere, problemi riscontrati e screenshot.
+* **Lorenzo Armeni (`Lore5666`):** funzionalità, architettura e flusso delle pagine; scelta delle tecnologie; realizzazione del front-end (HTML, CSS con design system *"Midnight Cinema"*, componenti React); configurazione di GitHub Pages e GitHub Actions.
+* **Edoardo Maurini:** analisi e integrazione delle API TMDB (`sito/src/services/api.js`), sviluppo della logica JavaScript (`sito/src/services/favorites.js`) e raccolta delle chat AI della prima parte di progettazione.
+* **Michele Spera (`michelespera`):** obiettivo del progetto, progettazione grafica e revisione mockup (`Mockup_del_sito.jpeg`, `Mockup_visto da telefono.jpeg`), controllo finale del `README.md`, guida all'avvio del sito e stesura di `sviluppo.md`.
 
 ---
 
 ## 2. Cronologia delle fasi e delle sessioni di sviluppo
 
-### Fase iniziale — 4 dicembre 2026 (Incontro in biblioteca e ore scolastiche)
-* **Attività svolte:**
-  * Avvio dell'organizzazione del progetto **MediaHub** in classe e primo incontro pomeridiano in biblioteca il **4 dicembre 2026**.
-  * Ripartizione definitiva dei compiti tra Armeni, Maurini e Spera per la Consegna 1 (Progettazione) e impostazione delle basi per la Consegna 2.
-  * Creazione del repository `gruppo_Armeni_Maurini_Spera_Progetto2`, caricamento dei mockup in `progettazione/mockup/` e delle chat AI in `progettazione/chat-ai/`.
+### Fase iniziale — 4 dicembre 2026 (Incontro in biblioteca)
+* Primo incontro in biblioteca e suddivisione ufficiale dei ruoli tra i membri del gruppo.
+* Creazione del repository `gruppo_Armeni_Maurini_Spera_Progetto2`, caricamento dei mockup in `progettazione/mockup/` e delle chat AI in `progettazione/chat ai/`.
 
-### Seconda fase — 8 dicembre 2026 (Pianificazione Consegna 2 in biblioteca)
-* **Attività svolte:**
-  * Secondo incontro in biblioteca l'**8 dicembre 2026** per pianificare nel dettaglio la seconda consegna del progetto e confermare la ripartizione dei ruoli per dare continuità al lavoro.
-  * Oltre agli incontri pomeridiani, il gruppo ha dedicato molto tempo allo sviluppo direttamente durante le **ore scolastiche**.
-  * Definizione della struttura del progetto nella sottocartella `/sito` (`src/components/`, `src/services/`, `src/styles/`), separando il codice sorgente React dalla documentazione (`README.md`, `sviluppo.md`, `progettazione/`).
+### Seconda fase — 8 dicembre 2026 (Pianificazione Consegna 2)
+* Secondo incontro in biblioteca per pianificare lo sviluppo della Consegna 2 e confermare i ruoli.
+* Lavoro continuativo in classe durante le ore scolastiche e definizione della struttura del progetto nella sottocartella `sito/` (`src/components/`, `src/services/`, `src/styles/`), separata dalla documentazione.
 
-### Sviluppo del codice e delle logiche applicative — 16 dicembre 2026
-* **Sviluppo API e logica JavaScript (Maurini):**
-  * Scrittura del servizio `sito/src/services/api.js` per interrogare gli endpoint TMDB tramite `fetch`:
-    * Funzione di normalizzazione `norm(r, type)` per uniformare film e serie TV in un unico formato dati (`title`, `year`, `poster`, `genreIds`, `popularity`, `vote`, `backdrop`, `overview`).
-    * Funzione `isMedia(r)` per filtrare solo contenuti di tipo `movie` o `tv`.
-    * Funzione asincrona `getGenres()` che utilizza `Promise.all` su `/genre/movie/list` e `/genre/tv/list` per recuperare i generi di film e serie TV, unirli ed eliminare eventuali duplicati.
-  * Scrittura del modulo `sito/src/services/favorites.js` con l'hook `useFavorites()` per salvare e gestire i preferiti in locale (`has(i)` per verificare la presenza e `toggle(i)` per aggiungere/rimuovere un titolo).
-* **Sviluppo front-end e configurazione GitHub Pages (Armeni):**
-  * Impostazione di **Vite + React** in `sito/` e configurazione del foglio di stile `sito/src/styles/style.css`.
-  * Prima configurazione del workflow di pubblicazione automatica `.github/workflows/deploy.yml` (*"github pages, fix css sito web"*).
-  * **Sicurezza credenziali:** rimozione immediata del file `sito/.env` dal repository (`Delete sito/.env`) e passaggio della chiave API `VITE_TMDB_API_KEY` tramite **GitHub Repository Secrets**, per evitare l'esposizione di chiavi private nel codice sorgente pubblico.
+### Sviluppo codice, API e deploy — 16 dicembre 2026
+* **API e logica JS (Maurini):**
+  * Creazione di `sito/src/services/api.js` con funzione di normalizzazione `norm(r, type)`, filtro `isMedia(r)` per soli contenuti `movie`/`tv` e funzione `getGenres()` che utilizza `Promise.all` su `/genre/movie/list` e `/genre/tv/list` unendo i risultati senza duplicati.
+  * Creazione di `sito/src/services/favorites.js` con l'hook `useFavorites()` (`has(i)` e `toggle(i)`) per gestire i preferiti in `localStorage`.
+* **Front-end e GitHub Pages (Armeni):**
+  * Impostazione di Vite + React in `sito/`, creazione del foglio di stile `sito/src/styles/style.css` e del workflow `.github/workflows/deploy.yml`.
+  * Rimozione del file `sito/.env` dal repository (`Delete sito/.env`), esclusione tramite `.gitignore` e passaggio della chiave `VITE_TMDB_API_KEY` nei **GitHub Repository Secrets**.
 
 ### Rifinitura CSS, documentazione e fix deploy — 17 e 18 dicembre 2026
-* **Attività svolte:**
-  * **17 dicembre 2026:**
-    * Riordino e chiarimento della documentazione nel repository (`riordine dell'intero testo e chiarimento di alcune cose`).
-    * Sviluppo e rifinitura del design system **"Midnight Cinema"** in `sito/src/styles/style.css` con tema scuro (`--bg: #0a0c11`, `--surface: #141822`, `--surface2: #1b2030`), accenti cromatici (`--amber: #ffb454`, `--ember: #ff6a3d`, `--violet: #8b8bff`), gradienti e tipografia curata (`Fraunces` per i titoli serif e `Inter` per il testo sans-serif).
-    * Risoluzione di conflitti di merge su `main` tra i commit di Armeni e Maurini (`fix`, verifica su GitHub Actions).
-  * **18 dicembre 2026:**
-    * Prima stesura e aggiornamento di `sviluppo.md` e spiegazione con screenshot da parte di Spera (`Update sviluppo.md`, `spiegazione con i screenshot`).
-    * Fix del file HTML e creazione pulita (`fix html e creazione da 0`), aggiunta di commenti esplicativi nel codice (`aggiunta commenti vari`) e CSS definitivo (`css definitivo`, con layout a griglia `.facts` per i dati tecnici del film/serie, pulsanti `.actions` e `.btn`).
-    * Verifica finale del deploy automatico su GitHub Actions (run **#43** completata con successo in **44s**, sito online funzionante).
+* **17 dicembre 2026:** riordino dei testi e della documentazione, rifinitura del design system **"Midnight Cinema"** (`--bg: #0a0c11`, `--surface: #141822`, `--surface2: #1b2030`, `--amber: #ffb454`, `--ember: #ff6a3d`, `--violet: #8b8bff`, font `Fraunces` e `Inter`) e risoluzione dei conflitti di merge su `main`.
+* **18 dicembre 2026:** aggiornamento di `sviluppo.md` con screenshot e spiegazioni dettagliate da parte di Spera (`Update sviluppo.md`, `spiegazione con i screenshot`), fix HTML e commenti nel codice (`aggiunta commenti vari`), CSS definitivo (`css definitivo`, griglia `.facts`, pulsanti `.actions` e `.btn`) e verifica finale di GitHub Actions (**run #43** verde in **44s**).
 
 ---
 
 ## 3. Criticità riscontrate e soluzioni adottate
 
-Nel corso delle fasi di lavoro abbiamo affrontato e risolto diversi ostacoli sia organizzativi sia tecnici:
-
 1. **Indisposizione temporanea di Spera (criticità organizzativa):**
-   * *Problema:* Nel corso di entrambe le fasi il principale ostacolo è stato un'indisposizione di Spera, che a causa di problemi di salute ha dovuto assentarsi temporaneamente. Questo ha causato lievi rallentamenti e qualche ritardo nella consegna di alcune parti iniziali.
-   * *Soluzione:* Il gruppo ha riorganizzato temporaneamente le attività durante le ore scolastiche e online per recuperare il lavoro mancante e integrare successivamente mockup, controlli e documentazione.
+   * *Problema:* L'assenza temporanea di Spera per motivi di salute ha causato lievi rallentamenti e qualche ritardo iniziale.
+   * *Soluzione:* Riorganizzazione dei compiti tra i membri durante le ore scolastiche per recuperare il lavoro mancante e integrare successivamente mockup e documentazione.
+2. **Esposizione iniziale del file `.env`:**
+   * *Problema:* Il file `sito/.env` era stato caricato sul repository nelle prime fasi.
+   * *Soluzione:* Eliminato con commit dedicato (`Delete sito/.env`), inserito in `.gitignore` e sostituito con il secret `VITE_TMDB_API_KEY` in GitHub Actions.
+3. **Errori di deploy locale su Windows (`ENAMETOOLONG` / `node_modules`):**
+   * *Problema:* Il deploy manuale con `gh-pages` falliva per il tracciamento accidentale di `node_modules` e i limiti di lunghezza dei percorsi su Windows.
+   * *Soluzione:* Rimossa `node_modules` da Git (aggiunta a `.gitignore`) e adottato il workflow ufficiale su **GitHub Actions** (`.github/workflows/deploy.yml`) su ambiente Linux (`ubuntu-latest`).
+4. **Conflitti di merge su `main` (17 dicembre 2026):**
+   * *Problema:* Alcuni push ravvicinati hanno causato due run fallite consecutive in GitHub Actions (run #5 e #6).
+   * *Soluzione:* Risolti i conflitti, riallineato `main` e verificato il ritorno al verde del workflow.
+5. **Percorsi asset su GitHub Pages:**
+   * *Problema:* Al primo avvio online JS e CSS non venivano caricati correttamente a causa del sottopercorso del repository.
+   * *Soluzione:* Aggiunto `base: '/gruppo_Armeni_Maurini_Spera_Progetto2/'` in `sito/vite.config.js`.
 
-2. **Gestione sicura del file `.env` e della chiave API:**
-   * *Problema:* Nella fase iniziale il file `sito/.env` era stato caricato sul repository GitHub.
-   * *Soluzione:* Eliminato subito tramite commit dedicato (`Delete sito/.env`), aggiunto a `.gitignore` e configurata la chiave API nei **Repository Secrets** di GitHub per la build automatica su GitHub Actions.
+---
 
-3. **Errori durante il deploy locale su Windows (`ENAMETOOLONG` / `node_modules`):**
-   * *Problema:* I primi tentativi di pubblicazione manuale da PC tramite il pacchetto `gh-pages` fallivano per limiti di lunghezza dei percorsi su Windows e per il tracciamento accidentale di `node_modules`.
-   * *Soluzione:* Pulito il repository escludendo `node_modules/` e `dist/` tramite `.gitignore` e adottato il workflow ufficiale su **GitHub Actions** (`.github/workflows/deploy.yml`) eseguito su server Linux (`ubuntu-latest`).
+## 4. Screenshot intermedi dello sviluppo
+*(Inserire qui i file immagine effettivi caricati dentro `sviluppo/` o in una cartella `screenshots/` dedicata, verificando che i nomi corrispondano)*
 
-4. **Conflitti di merge su GitHub Actions (17 dicembre 2026):**
-   * *Problema:* Alcuni push ravvicinati su `main` (`Merge branch 'main' of ...`) hanno generato due run fallite consecutive in GitHub Actions (run #5 e #6).
-   * *Soluzione:* Risolti i conflitti nei file sorgente, verificata la compilazione e riallineato il branch `main`, riportando il workflow al verde nelle build successive.
+* **Home e Hero Banner MediaHub:** schermata funzionante con barra di ricerca, pulsanti **"Sorprendimi"** e **Preferiti**, hero banner (*Avengers: Doomsday*, `2026`, voto `6.8`, pulsanti **"Guarda trailer"** e **"Altre info"**) e sezione **"I titoli del momento"**.
+* **Sviluppo API e logica JS (`api.js`, `favorites.js`):** normalizzazione dati, recupero unificato generi con `Promise.all` e hook `useFavorites()`.
+* **Sviluppo CSS *"Midnight Cinema"* (`style.css`):** variabili `:root`, griglia `.facts` e stili pulsanti `.actions`/`.btn`.
+* **Workflow GitHub Actions (`.github/workflows/deploy.yml`) e storico build:** passaggio dalle prime run fallite al deploy finale verde (run #43).
 
-5. **Allineamento stili CSS e percorsi asset su GitHub Pages:**
-   * *Problema:* Al primo avvio online il sito non caricava correttamente fogli di stile e script a causa della sottocartella del repository.
-   * *Soluzione:* Impostato `base: '/gruppo_Armeni_Maurini_Spera_Progetto2/'` in `sito/vite.config.js` e completato il CSS responsive definitivo.
+---
+
+## 5. Modifiche ai mockup e decisioni cambiate durante lo sviluppo
+* **Design system *"Midnight Cinema"*:** rispetto ai wireframe iniziali, aggiunti tema scuro cinematografico, Hero Section con titolo in evidenza, pulsanti rapidi **"Guarda trailer"** / **"Altre info"** e funzione **"Sorprendimi"**.
+* **Preferiti in `localStorage`:** implementati tramite `useFavorites()` senza richiedere login o database esterno.
+* **Deploy CI/CD su GitHub Pages:** sostituzione del deploy locale manuale con GitHub Actions per aggiornare automaticamente il sito ad ogni push su `main` mantenendo sicura la chiave API nei Secrets.
