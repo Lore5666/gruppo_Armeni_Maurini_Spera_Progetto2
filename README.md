@@ -2,6 +2,7 @@
 
 **Gruppo:** Armeni, Maurini, Spera  
 **Progetto:** `gruppo_Armeni_Maurini_Spera_Progetto2`
+**Sito pubblicato online (GitHub Pages):** https://lore5666.github.io/gruppo_Armeni_Maurini_Spera_Progetto2/
 
 Progetto per la creazione di una web app che permette di cercare, filtrare e consultare informazioni su film e serie TV tramite API.
 
