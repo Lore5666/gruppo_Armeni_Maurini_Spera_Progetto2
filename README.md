@@ -255,7 +255,7 @@ Il codice sorgente dell'applicazione React (creata con **Vite**) si trova all'in
 3. **Configurare la chiave API di TMDB (file `.env`):**
    Creare un file chiamato `.env` direttamente dentro la cartella `sito/` (escluso da Git tramite `.gitignore`) e inserire la propria chiave API gratuita di TMDB:
    ```env
-   VITE_TMDB_API_KEY=la_tua_chiave_api_tmdb
+   VITE_TMDB_API_KEY=afae8bc45cccd20deb0123a8828f7f14
    ```
    *(Senza questo file, l'interfaccia si avvia ma le chiamate verso l'API TMDB non potranno essere autenticate).*
 
